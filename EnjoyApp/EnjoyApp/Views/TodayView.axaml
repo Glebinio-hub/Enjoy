@@ -14,26 +14,55 @@
           RowDefinitions="Auto,*">
 
         <!-- Header -->
-        <StackPanel Grid.Row="0"
-                    Margin="20,12,20,0"
-                    Spacing="2">
+        <!-- Header -->
+        <Grid Grid.Row="0"
+              Margin="20,12,20,0"
+              ColumnDefinitions="*,Auto">
 
-            <TextBlock Text="{Binding Greeting}"
-                       FontFamily="{DynamicResource BodyFont}"
-                       FontSize="15"
-                       FontWeight="Medium"
-                       Foreground="{DynamicResource TextSecondaryBrush}"/>
+            <StackPanel Grid.Column="0"
+                        Spacing="2">
 
-            <TextBlock Classes="page-title" Text="{Binding UserName}"
-                       FontStyle="Italic"
-                       Foreground="{DynamicResource BurgundyBrush}"/>
+                <TextBlock Text="{Binding Greeting}"
+                           FontFamily="{DynamicResource BodyFont}"
+                           FontSize="15"
+                           FontWeight="Medium"
+                           Foreground="{DynamicResource TextSecondaryBrush}"/>
 
-            <TextBlock Text="{Binding Date}"
-                       FontFamily="{DynamicResource BodyFont}"
-                       FontSize="13"
-                       Foreground="{DynamicResource TextSecondaryBrush}"
-                       Margin="1,1,0,0"/>
-        </StackPanel>
+                <TextBlock Classes="page-title"
+                           Text="{Binding UserName}"
+                           FontStyle="Italic"
+                           Foreground="{DynamicResource BurgundyBrush}"/>
+
+                <TextBlock Text="{Binding Date}"
+                           FontFamily="{DynamicResource BodyFont}"
+                           FontSize="13"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           Margin="1,1,0,0"/>
+
+            </StackPanel>
+
+            <!-- Quick access to habits -->
+            <Button Grid.Column="1"
+                    Width="42"
+                    Height="42"
+                    Padding="0"
+                    VerticalAlignment="Center"
+                    Background="{DynamicResource TaskCardBackgroundBrush}"
+                    BorderBrush="{DynamicResource SoftSandBrush}"
+                    BorderThickness="1"
+                    CornerRadius="14"
+                    Click="HabitsButton_Click"
+                    Tag="Me"
+                    ToolTip.Tip="My habits">
+
+                <TextBlock Text="♡"
+                           FontSize="25"
+                           Foreground="{DynamicResource BurgundyBrush}"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+
+            </Button>
+        </Grid>
 
         <!-- Main content: scales only when the available space is limited -->
         <Viewbox Grid.Row="1"

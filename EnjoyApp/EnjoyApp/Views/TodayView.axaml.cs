@@ -101,7 +101,13 @@ namespace EnjoyApp.Views
         }
 
 
-
+        private void HabitsButton_Click(object? sender, RoutedEventArgs e)
+        {
+            if (sender is Button button && button.Tag is string page)
+            {
+                NavigationRequested?.Invoke(this, page);
+            }
+        }
         private async Task SwitchCardsAsync()
         {
             if (_isAnimating)
