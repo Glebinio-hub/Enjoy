@@ -117,6 +117,11 @@ namespace EnjoyApp.Services
             }
         }
 
+        public int GetRemainingHabitsCount(DateOnly date)
+        {
+            return Habits.Count(h => h.IsCompletedOnDate(date) == false);
+        }
+
         public HabitItem? GetHabit(Guid id)
         {
             return Habits.FirstOrDefault(h => h.Id == id);

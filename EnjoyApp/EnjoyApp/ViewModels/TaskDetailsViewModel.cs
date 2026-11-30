@@ -17,6 +17,7 @@ namespace EnjoyApp.ViewModels
         private TaskService TaskService { get; }
         public bool HasSubTasks => Task?.SubTasks?.Count > 0;
 
+
         public TaskDetailsViewModel(TaskItem task, TaskService taskService)
         {
             Task = task;
