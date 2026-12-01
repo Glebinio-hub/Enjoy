@@ -13,6 +13,7 @@ namespace EnjoyApp.Services
     {
         private readonly SemaphoreSlim saveLock = new(1, 1);
         public ObservableCollection<HabitItem> Habits { get; } = new();
+        public event EventHandler? HabitCompletionChanged;
 
         private readonly HabitStorage habitStorage;
 
@@ -110,6 +111,7 @@ namespace EnjoyApp.Services
             {
                 habit.ToggleCompletion(date);
                 await SaveAsync();
+                HabitCompletionChanged?.Invoke(this, EventArgs.Empty);
             }
             else
             {

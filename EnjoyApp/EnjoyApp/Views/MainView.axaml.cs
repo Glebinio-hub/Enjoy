@@ -38,7 +38,7 @@ public partial class MainView : UserControl
             vm.SetTaskService(taskService);
         }
 
-        todayView = new TodayView(taskService);
+        todayView = new TodayView(taskService, habitService);
         scheduleView = new ScheduleView(taskService);
         meView = new MeView(habitService);
 

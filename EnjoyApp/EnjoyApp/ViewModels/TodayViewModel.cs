@@ -34,6 +34,9 @@ namespace EnjoyApp.ViewModels
         static DateTime date = DateTime.Now;
 
         public string Date { get; } = date.ToString("dddd, d MMMM", new CultureInfo("en-US"));
+        public int CompletedHabitsCount => habitService.Habits.Count(habit => habit.IsCompletedOnDate(DateOnly.FromDateTime(DateTime.Today)));
+        public int TotalHabitsCount => habitService.Habits.Count;
+        private readonly HabitService habitService;
 
         public TaskItem? DisplayedTask
         {
@@ -174,10 +177,13 @@ namespace EnjoyApp.ViewModels
             }
         }
 
-        public TodayViewModel(TaskService taskService)
+        public TodayViewModel(TaskService taskService, HabitService habitService)
         {
 
             this.taskService = taskService;
+            this.habitService = habitService;
+            habitService.HabitCompletionChanged += OnHabitCompletionChanged;
+            habitService.Habits.CollectionChanged += OnHabitsCollectionChanged;
             DisplayedTask = CurrentTask;
             foreach (var task in taskService.Tasks)
             {
@@ -204,13 +210,40 @@ namespace EnjoyApp.ViewModels
                     this,
                     new PropertyChangedEventArgs(nameof(HasCurrentTask))
                     );
+                PropertyChanged?.Invoke(
+                    this,
+                    new PropertyChangedEventArgs(nameof(CompletedHabitsCount)));
             };
             timer.Start();
 
 
         }
 
+        private void OnHabitCompletionChanged(object? sender, EventArgs e)
+        {
+            PropertyChanged?.Invoke(
+                this,
+                new PropertyChangedEventArgs(nameof(CompletedHabitsCount)));
 
+            PropertyChanged?.Invoke(
+                this,
+                new PropertyChangedEventArgs(nameof(TotalHabitsCount)));
+        }
+
+            private void OnHabitsCollectionChanged(
+    object? sender,
+    NotifyCollectionChangedEventArgs e)
+        {
+            PropertyChanged?.Invoke(
+                this,
+                new PropertyChangedEventArgs(nameof(CompletedHabitsCount))
+            );
+
+            PropertyChanged?.Invoke(
+                this,
+                new PropertyChangedEventArgs(nameof(TotalHabitsCount))
+            );
+        }
 
         public void AddTask(TaskItem task)
         {

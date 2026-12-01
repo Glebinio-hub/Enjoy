@@ -144,6 +144,60 @@
                                MaxWidth="320"/>
                 </StackPanel>
 
+
+                <!-- Today's habits -->
+                <Border Width="369"
+                        Padding="16,12"
+                        CornerRadius="18"
+                        Background="{DynamicResource TaskCardBackgroundBrush}"
+                        BorderBrush="{DynamicResource SoftSandBrush}"
+                        BorderThickness="1">
+
+                    <StackPanel Spacing="8">
+
+                        <Grid ColumnDefinitions="*,Auto">
+
+                            <TextBlock Grid.Column="0"
+                                       Text="Today's habits"
+                                       FontFamily="{DynamicResource BodyFont}"
+                                       FontSize="13"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+
+                            <StackPanel Grid.Column="1"
+                                        Orientation="Horizontal"
+                                        Spacing="4">
+
+                                <TextBlock Text="{Binding CompletedHabitsCount}"
+                                           FontFamily="{DynamicResource BodyFont}"
+                                           FontSize="13"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource BurgundyBrush}"/>
+
+                                <TextBlock Text="/"
+                                           FontFamily="{DynamicResource BodyFont}"
+                                           FontSize="13"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"/>
+
+                                <TextBlock Text="{Binding TotalHabitsCount}"
+                                           FontFamily="{DynamicResource BodyFont}"
+                                           FontSize="13"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"/>
+
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Habits progress bar -->
+                        <ProgressBar Minimum="0"
+                                     Maximum="{Binding TotalHabitsCount}"
+                                     Value="{Binding CompletedHabitsCount}"
+                                     Height="7"
+                                     Foreground="{DynamicResource BurgundyBrush}"
+                                     Background="{DynamicResource SoftSandBrush}"/>
+
+                    </StackPanel>
+                </Border>
+
                 <!-- Current task / rest card -->
                 <Grid Width="369"
                       MinHeight="140">

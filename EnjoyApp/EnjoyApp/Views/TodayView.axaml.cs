@@ -18,10 +18,10 @@ namespace EnjoyApp.Views
         public event EventHandler<TaskItem>? TaskCompleted;
         public event EventHandler<TaskItem>? ShowDetailsRequested;
         public event EventHandler<string>? NavigationRequested;
-        public TodayView(TaskService taskService)
+        public TodayView(TaskService taskService, HabitService habitService)
         {
             InitializeComponent();
-            DataContext = new TodayViewModel(taskService);
+            DataContext = new TodayViewModel(taskService, habitService);
             if (DataContext is TodayViewModel vm)
             {
                 vm.PropertyChanged += OnViewModelPropertyChanged;
@@ -29,7 +29,7 @@ namespace EnjoyApp.Views
             }
         }
 
-        public TodayView() : this(new TaskService(new TaskStorage()))
+        public TodayView() : this(new TaskService(new TaskStorage()), new HabitService(new HabitStorage()))
         {
         }
 
