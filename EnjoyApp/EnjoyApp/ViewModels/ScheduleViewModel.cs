@@ -152,7 +152,11 @@ namespace EnjoyApp.ViewModels
                 });
             }
         }
-
+        public double GetTimeOffset(TimeOnly time)
+        {
+            TimeSpan duration = time.ToTimeSpan();
+            return duration.TotalMinutes;
+        }
         public DateTimeOffset? SelectedDate
         {
             get => _selectedDate;
