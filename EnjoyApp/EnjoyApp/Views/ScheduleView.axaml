@@ -183,8 +183,8 @@
 
                         <ContentPresenter
                             Content="{TemplateBinding Content}"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center"/>
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center"/>
 
                     </Border>
                 </ControlTemplate>
@@ -212,6 +212,33 @@
                     Value="{DynamicResource SecondaryTextBrush}"/>
             <Setter Property="HorizontalAlignment" Value="Center"/>
             <Setter Property="TextAlignment" Value="Center"/>
+        </Style>
+
+        <!-- TIMELINE: NEW -->
+
+        <Style Selector="TextBlock.timeline-hour">
+            <Setter Property="FontFamily"
+                    Value="{DynamicResource BodyFont}"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground"
+                    Value="{DynamicResource SecondaryTextBrush}"/>
+        </Style>
+
+        <Style Selector="Border.timeline-line">
+            <Setter Property="Background"
+                    Value="{DynamicResource CardBorderBrush}"/>
+        </Style>
+
+        <Style Selector="Button.timeline-task">
+            <Setter Property="Background"
+                    Value="{DynamicResource AccentSubtleBrush}"/>
+            <Setter Property="Foreground"
+                    Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="BorderBrush"
+                    Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="10,5"/>
         </Style>
 
     </UserControl.Styles>
@@ -351,7 +378,6 @@
 
                     </Grid>
 
-
                     <!-- SELECTED DAY -->
 
                     <Grid ColumnDefinitions="*,Auto,Auto"
@@ -395,6 +421,63 @@
 
                     </Grid>
 
+                    <!-- TIMELINE: NEW -->
+
+                    <Border Background="{DynamicResource CardBackgroundBrush}"
+                            BorderBrush="{DynamicResource CardBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="20"
+                            Padding="14">
+
+                        <StackPanel Spacing="12">
+
+                            <Grid ColumnDefinitions="*,Auto">
+
+                                <StackPanel Spacing="3">
+
+                                    <TextBlock Text="Daily timeline"
+                                               FontSize="16"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource PrimaryTextBrush}"/>
+
+                                    <TextBlock Text="Your plans throughout the day"
+                                               FontSize="12"
+                                               Foreground="{DynamicResource SecondaryTextBrush}"/>
+
+                                </StackPanel>
+
+                                <Border Grid.Column="1"
+                                        Background="{DynamicResource AccentSubtleBrush}"
+                                        CornerRadius="10"
+                                        Padding="10,6"
+                                        VerticalAlignment="Center">
+
+                                    <TextBlock Text="24 hours"
+                                               FontSize="11"
+                                               FontWeight="Medium"
+                                               Foreground="{DynamicResource AccentBrush}"/>
+
+                                </Border>
+
+                            </Grid>
+
+                            <ScrollViewer Height="420"
+                                          VerticalScrollBarVisibility="Auto"
+                                          HorizontalScrollBarVisibility="Disabled">
+
+                                <Canvas x:Name="TimelineCanvas"
+                                        Height="1440"
+                                        MinWidth="230"
+                                        HorizontalAlignment="Stretch"
+                                        Background="Transparent"
+                                        Loaded="TimelineCanvas_Loaded"
+                                        SizeChanged="TimelineCanvas_SizeChanged"/>
+
+                            </ScrollViewer>
+
+                        </StackPanel>
+
+                    </Border>
 
                     <!-- EMPTY STATE -->
 
@@ -493,6 +576,8 @@
                                             VerticalAlignment="Center"
                                             HorizontalAlignment="Center"/>
 
+                                        <!-- EDIT -->
+
                                         <Button Grid.Column="2"
                                                 Click="EditTask_Click"
                                                 Width="30"
@@ -518,7 +603,10 @@
                                                       Height="16"
                                                       Foreground="{DynamicResource TextSecondaryBrush}"
                                                       Data="M12 20H21 M16.5 3.5A2.121 2.121 0 0 1 19.5 6.5L9 17L5 18L6 14Z"/>
+
                                         </Button>
+
+                                        <!-- DELETE -->
 
                                         <Button Grid.Column="4"
                                                 Click="DeleteTask_Click"
@@ -555,6 +643,7 @@
                                                        TextAlignment="Center"/>
 
                                         </Button>
+
                                     </Grid>
 
                                 </Border>
@@ -737,6 +826,7 @@
         </Border>
 
         <!-- DELETE CONFIRMATION OVERLAY -->
+
         <Grid x:Name="DeleteConfirmationOverlay"
               IsVisible="False"
               Background="#88000000"
@@ -792,10 +882,12 @@
                                 Foreground="{DynamicResource CreamBrush}"/>
 
                     </Grid>
-                </StackPanel>
-            </Border>
-        </Grid>
 
+                </StackPanel>
+
+            </Border>
+
+        </Grid>
 
     </Grid>
 

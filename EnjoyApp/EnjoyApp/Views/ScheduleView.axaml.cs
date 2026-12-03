@@ -1,12 +1,15 @@
 
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using EnjoyApp.Controls;
 using EnjoyApp.Models;
 using EnjoyApp.Services;
 using EnjoyApp.ViewModels;
 using System;
+using System.Collections.Specialized;
 using System.ComponentModel;
+using System.Linq;
 
 namespace EnjoyApp.Views
 {
@@ -176,5 +179,123 @@ namespace EnjoyApp.Views
 
             vm.SetTaskCompleted(task, checkBox.IsChecked);
         }
+
+        private void TimelineCanvas_Loaded(
+            object? sender, RoutedEventArgs e)
+        {
+            if (DataContext is ScheduleViewModel vm)
+            {
+                vm.TasksForSelectedDate.CollectionChanged -= TimelineTasksChanged;
+                vm.TasksForSelectedDate.CollectionChanged += TimelineTasksChanged;
+            }
+
+            RenderTimeline();
+        }
+
+        private void TimelineCanvas_SizeChanged(
+            object? sender, SizeChangedEventArgs e)
+        {
+            if (e.WidthChanged)
+                RenderTimeline();
+        }
+
+        private void TimelineTasksChanged(
+            object? sender, NotifyCollectionChangedEventArgs e)
+        {
+            RenderTimeline();
+        }
+
+        private void RenderTimeline()
+        {
+            if (DataContext is not ScheduleViewModel vm)
+                return;
+
+            TimelineCanvas.Children.Clear();
+
+            double width = Math.Max(230, TimelineCanvas.Bounds.Width);
+
+            // Часовая шкала: 60 пикселей = 1 час
+            for (int hour = 0; hour < 24; hour++)
+            {
+                double y = hour * 60;
+
+                var label = new TextBlock
+                {
+                    Text = $"{hour:00}:00"
+                };
+
+                label.Classes.Add("timeline-hour");
+
+                Canvas.SetLeft(label, 0);
+                Canvas.SetTop(label, y);
+                TimelineCanvas.Children.Add(label);
+
+                var line = new Border
+                {
+                    Width = width - 58,
+                    Height = 1
+                };
+
+                line.Classes.Add("timeline-line");
+
+                Canvas.SetLeft(line, 54);
+                Canvas.SetTop(line, y + 8);
+                TimelineCanvas.Children.Add(line);
+            }
+
+            // Карточки задач с заданным временем
+
+            foreach (var task in vm.TasksForSelectedDate.Where(t => t.HasTime))
+            {
+                if (task.StartTime is not TimeOnly start ||
+                    task.EndTime is not TimeOnly end)
+                    continue;
+
+                double top = vm.GetTimeOffset(start);
+
+                double duration =
+                    (end.ToTimeSpan() - start.ToTimeSpan()).TotalMinutes;
+
+                var content = new StackPanel { Spacing = 3 };
+
+                content.Children.Add(new TextBlock
+                {
+                    Text = task.Name,
+                    FontSize = 14,
+                    FontWeight = FontWeight.SemiBold,
+                    TextTrimming = TextTrimming.CharacterEllipsis
+                });
+
+                content.Children.Add(new TextBlock
+                {
+                    Text = task.TimeRangeText,
+                    FontSize = 11
+                });
+
+                var button = new Button
+                {
+                    Content = content,
+                    Width = width - 70,
+                    Height = Math.Max(38, duration - 4),
+                    HorizontalContentAlignment =
+                        Avalonia.Layout.HorizontalAlignment.Stretch,
+                    VerticalContentAlignment =
+                        Avalonia.Layout.VerticalAlignment.Top,
+                    ClipToBounds = true
+                };
+
+                button.Classes.Add("timeline-task");
+
+                button.Click += (_, _) =>
+                    EditTaskRequested?.Invoke(this, task);
+
+                Canvas.SetLeft(button, 58);
+                Canvas.SetTop(button, top);
+
+                TimelineCanvas.Children.Add(button);
+            }
+
+        }
+
     }
 }
