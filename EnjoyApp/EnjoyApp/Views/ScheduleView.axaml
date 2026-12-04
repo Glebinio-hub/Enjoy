@@ -268,7 +268,7 @@
                                    Text="Plan your day."
                                    Foreground="{DynamicResource PrimaryTextBrush}"/>
 
-                        <Grid ColumnDefinitions="*,Auto"
+                        <Grid ColumnDefinitions="*,Auto,Auto"
                               ColumnSpacing="12">
 
                             <TextBlock Grid.Column="0"
@@ -276,6 +276,16 @@
                                        FontSize="14"
                                        Foreground="{DynamicResource SecondaryTextBrush}"
                                        VerticalAlignment="Center"/>
+
+
+                            <Button Grid.Column="1"
+                                    Content="Today"
+                                    Click="GoToToday_Click"
+                                    Background="{DynamicResource AccentSubtleBrush}"
+                                    Foreground="{DynamicResource PrimaryTextBrush}"
+                                    BorderThickness="0"
+                                    CornerRadius="12"
+                                    Padding="12,10"/>
 
                             <Button Grid.Column="1"
                                     Content="Choose date"
@@ -462,6 +472,8 @@
                             </Grid>
 
                             <ScrollViewer Height="420"
+                                          x:Name="TimeLineScrollViewer"
+                                          Loaded="TimeLineScrollViewer_Loaded"
                                           VerticalScrollBarVisibility="Auto"
                                           HorizontalScrollBarVisibility="Disabled">
 

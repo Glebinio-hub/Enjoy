@@ -192,6 +192,31 @@ namespace EnjoyApp.Views
             RenderTimeline();
         }
 
+        private void TimelineScrollViewer_Loaded(object? sender, RoutedEventArgs e)
+        {
+            if (sender is not ScrollViewer scrollViewer)
+            {
+                return;
+            }
+
+            Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+            {
+                scrollViewer.Offset = new Avalonia.Vector(0, 480);
+            }, Avalonia.Threading.DispatcherPriority.Loaded);
+        }
+
+        private void GoToToday_Click(object? sender, RoutedEventArgs e)
+        {
+            if (DataContext is not ScheduleViewModel vm)
+            {
+                return; 
+            }
+
+            vm.SelectCalendarDate(DateTime.Today);
+
+        }
+
+
         private void TimelineCanvas_SizeChanged(
             object? sender, SizeChangedEventArgs e)
         {
