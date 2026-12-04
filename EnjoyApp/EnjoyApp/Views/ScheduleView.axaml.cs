@@ -256,6 +256,11 @@ namespace EnjoyApp.Views
                 double duration =
                     (end.ToTimeSpan() - start.ToTimeSpan()).TotalMinutes;
 
+                if (duration <= 0)
+                {
+                    continue;
+                }
+
                 var content = new StackPanel { Spacing = 3 };
 
                 content.Children.Add(new TextBlock
@@ -283,6 +288,7 @@ namespace EnjoyApp.Views
                         Avalonia.Layout.VerticalAlignment.Top,
                     ClipToBounds = true
                 };
+                ToolTip.SetTip(button, $"{task.Name}\n{task.TimeRangeText}");
 
                 button.Classes.Add("timeline-task");
 
