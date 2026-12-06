@@ -473,7 +473,7 @@
 
                             <ScrollViewer Height="420"
                                           x:Name="TimeLineScrollViewer"
-                                          Loaded="TimeLineScrollViewer_Loaded"
+                                          Loaded="TimelineScrollViewer_Loaded"
                                           VerticalScrollBarVisibility="Auto"
                                           HorizontalScrollBarVisibility="Disabled">
 
