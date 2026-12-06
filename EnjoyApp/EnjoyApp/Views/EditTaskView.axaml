@@ -1,175 +1,175 @@
 <UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:viewmodels="using:EnjoyApp.ViewModels"
-             xmlns:vm="using:EnjoyApp.ViewModels"
-             mc:Ignorable="d" d:DesignWidth="370" d:DesignHeight="600"
-             x:DataType="vm:EditTaskViewModel"
-             x:Class="EnjoyApp.Views.EditTaskView"
-             Background="{DynamicResource PanelBackgroundBrush}">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodels="using:EnjoyApp.ViewModels"
+    xmlns:vm="using:EnjoyApp.ViewModels"
+    mc:Ignorable="d" d:DesignWidth="370" d:DesignHeight="600"
+    x:DataType="vm:EditTaskViewModel"
+    x:Class="EnjoyApp.Views.EditTaskView"
+    Background="{DynamicResource PanelBackgroundBrush}">
 
     <UserControl.Styles>
 
 
         <Style Selector="TextBox">
             <Setter Property="FontFamily"
-                    Value="{DynamicResource BodyFont}"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}"/>
-            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
-            <Setter Property="WatermarkForeground" Value="{DynamicResource PlaceholderTextBrush}"/>
-            <Setter Property="CaretBrush" Value="{DynamicResource PrimaryTextBrush}"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="12"/>
-            <Setter Property="Padding" Value="14,12"/>
+                Value="{DynamicResource BodyFont}" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+            <Setter Property="WatermarkForeground" Value="{DynamicResource PlaceholderTextBrush}" />
+            <Setter Property="CaretBrush" Value="{DynamicResource PrimaryTextBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="14,12" />
         </Style>
 
 
         <Style Selector="Button.time-chip">
             <Setter Property="FontFamily"
-                    Value="{DynamicResource BodyFont}"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}"/>
-            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="12"/>
-            <Setter Property="Padding" Value="14,12"/>
-            <Setter Property="HorizontalAlignment" Value="Stretch"/>
-            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                Value="{DynamicResource BodyFont}" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="14,12" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
         </Style>
 
 
         <Style Selector="Button.secondary">
             <Setter Property="FontFamily"
-                    Value="{DynamicResource BodyFont}"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="Background" Value="{DynamicResource AccentSubtleBrush}"/>
-            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="CornerRadius" Value="12"/>
-            <Setter Property="Padding" Value="14,11"/>
+                Value="{DynamicResource BodyFont}" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Background" Value="{DynamicResource AccentSubtleBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="14,11" />
         </Style>
 
 
         <Style Selector="Button.primary">
             <Setter Property="FontFamily"
-                    Value="{DynamicResource BodyFont}"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
-            <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="CornerRadius" Value="12"/>
-            <Setter Property="Padding" Value="20,14"/>
-            <Setter Property="HorizontalAlignment" Value="Stretch"/>
-            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                Value="{DynamicResource BodyFont}" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="20,14" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
         </Style>
 
     </UserControl.Styles>
 
 
     <Border Background="{DynamicResource PanelBackgroundBrush}"
-            CornerRadius="24"
-            ClipToBounds="True">
+        CornerRadius="24"
+        ClipToBounds="True">
 
         <Grid RowDefinitions="Auto,*,Auto">
 
 
             <Grid Grid.Row="0"
-                  Margin="24,24,24,12"
-                  ColumnDefinitions="*,Auto">
+                Margin="24,24,24,12"
+                ColumnDefinitions="*,Auto">
 
                 <StackPanel Spacing="5">
 
                     <TextBlock Classes="page-title" Text="Edit task"
-                               Foreground="{DynamicResource PrimaryTextBrush}"/>
+                        Foreground="{DynamicResource PrimaryTextBrush}" />
 
                     <TextBlock Text="Made a mistake or forgot something?   Everything can be fixed."
-                               FontFamily="{DynamicResource BodyFont}"
-                               TextWrapping="Wrap"
-                               FontSize="12"
-                               Foreground="{DynamicResource MutedTextBrush}"/>
+                        FontFamily="{DynamicResource BodyFont}"
+                        TextWrapping="Wrap"
+                        FontSize="12"
+                        Foreground="{DynamicResource MutedTextBrush}" />
                 </StackPanel>
 
                 <Border Grid.Column="1"
-                        Background="{DynamicResource AccentSubtleBrush}"
-                        CornerRadius="12"
-                        Padding="10,6"
-                        VerticalAlignment="Top">
+                    Background="{DynamicResource AccentSubtleBrush}"
+                    CornerRadius="12"
+                    Padding="10,6"
+                    VerticalAlignment="Top">
 
                     <TextBlock Text="ENJOY"
-                               FontFamily="{DynamicResource BodyFont}"
-                               FontSize="10"
-                               FontWeight="Bold"
-                               Foreground="{DynamicResource AccentBrush}"/>
+                        FontFamily="{DynamicResource BodyFont}"
+                        FontSize="10"
+                        FontWeight="Bold"
+                        Foreground="{DynamicResource AccentBrush}" />
                 </Border>
             </Grid>
 
 
             <ScrollViewer Grid.Row="1"
-                          VerticalScrollBarVisibility="Auto">
+                VerticalScrollBarVisibility="Auto">
 
                 <StackPanel Margin="24,8,24,16"
-                            Spacing="18">
+                    Spacing="18">
 
 
                     <StackPanel Spacing="8">
 
                         <TextBlock Classes="micro-label" Text="TASK NAME"
-                                   Foreground="{DynamicResource SecondaryTextBrush}"/>
+                            Foreground="{DynamicResource SecondaryTextBrush}" />
 
-                        <TextBox Watermark="What would you like to do?"
-                                 Text="{Binding Name}"/>
+                        <TextBox PlaceholderText="What would you like to do?"
+                            Text="{Binding Name}" />
 
                         <TextBlock Text="{Binding ValidationMessage}"
-                                   FontFamily="{DynamicResource BodyFont}"
-                                   FontSize="12"
-                                   Foreground="{DynamicResource ErrorBrush}"
-                                   TextWrapping="Wrap"/>
+                            FontFamily="{DynamicResource BodyFont}"
+                            FontSize="12"
+                            Foreground="{DynamicResource ErrorBrush}"
+                            TextWrapping="Wrap" />
                     </StackPanel>
 
 
                     <StackPanel Spacing="9">
 
                         <TextBlock Classes="micro-label" Text="TIME"
-                                   Foreground="{DynamicResource SecondaryTextBrush}"/>
+                            Foreground="{DynamicResource SecondaryTextBrush}" />
 
                         <Grid ColumnDefinitions="*,*"
-                              ColumnSpacing="12">
+                            ColumnSpacing="12">
 
                             <Button Grid.Column="0"
-                                    Classes="time-chip"
-                                    Content="{Binding StartTime, StringFormat='Start: {0:HH:mm}'}"
-                                    Click="StartTimeButtonClick"/>
+                                Classes="time-chip"
+                                Content="{Binding StartTime, StringFormat='Start: {0:HH:mm}'}"
+                                Click="StartTimeButtonClick" />
 
                             <Button Grid.Column="1"
-                                    Classes="time-chip"
-                                    Content="{Binding EndTime, StringFormat='End: {0:HH:mm}'}"
-                                    Click="EndTimeButtonClick"/>
+                                Classes="time-chip"
+                                Content="{Binding EndTime, StringFormat='End: {0:HH:mm}'}"
+                                Click="EndTimeButtonClick" />
                         </Grid>
                         <TextBlock
                             Text="{Binding TimeConflictWarning}"
                             Foreground="{DynamicResource WarningBrush}"
                             FontSize="12"
                             TextWrapping="Wrap"
-                            Margin="0,6,0,0"/>
+                            Margin="0,6,0,0" />
                     </StackPanel>
 
 
                     <StackPanel Spacing="8">
 
                         <TextBlock Classes="micro-label" Text="DESCRIPTION"
-                                   Foreground="{DynamicResource SecondaryTextBrush}"/>
+                            Foreground="{DynamicResource SecondaryTextBrush}" />
 
-                        <TextBox Watermark="Add a little more detail..."
-                                 Text="{Binding Description}"
-                                 AcceptsReturn="True"
-                                 TextWrapping="Wrap"
-                                 MinHeight="80"/>
+                        <TextBox PlaceholderText="Add a little more detail..."
+                            Text="{Binding Description}"
+                            AcceptsReturn="True"
+                            TextWrapping="Wrap"
+                            MinHeight="80" />
                     </StackPanel>
 
 
@@ -178,66 +178,66 @@
                         <Grid ColumnDefinitions="*,Auto">
 
                             <TextBlock Classes="micro-label" Text="SUBTASKS"
-                                       Foreground="{DynamicResource SecondaryTextBrush}"
-                                       VerticalAlignment="Center"/>
+                                Foreground="{DynamicResource SecondaryTextBrush}"
+                                VerticalAlignment="Center" />
 
 
                             <Button Grid.Column="1"
-                                    Width="36"
-                                    Height="36"
-                                    Padding="0"
-                                    Background="{DynamicResource AccentBrush}"
-                                    Foreground="{DynamicResource OnAccentBrush}"
-                                    BorderThickness="0"
-                                    CornerRadius="18"
-                                    HorizontalContentAlignment="Center"
-                                    VerticalContentAlignment="Center"
-                                    Click="EditSubtaskButtonClick">
+                                Width="36"
+                                Height="36"
+                                Padding="0"
+                                Background="{DynamicResource AccentBrush}"
+                                Foreground="{DynamicResource OnAccentBrush}"
+                                BorderThickness="0"
+                                CornerRadius="18"
+                                HorizontalContentAlignment="Center"
+                                VerticalContentAlignment="Center"
+                                Click="EditSubtaskButtonClick">
 
                                 <TextBlock Text="+"
-                                           FontFamily="{DynamicResource BodyFont}"
-                                           FontSize="24"
-                                           FontWeight="Medium"
-                                           HorizontalAlignment="Center"
-                                           VerticalAlignment="Center"/>
+                                    FontFamily="{DynamicResource BodyFont}"
+                                    FontSize="24"
+                                    FontWeight="Medium"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center" />
                             </Button>
                         </Grid>
 
                         <ListBox ItemsSource="{Binding SubTasks}"
-                                 MaxHeight="180"
-                                 Background="Transparent"
-                                 BorderThickness="0">
+                            MaxHeight="180"
+                            Background="Transparent"
+                            BorderThickness="0">
 
                             <ListBox.ItemTemplate>
                                 <DataTemplate>
 
                                     <Border Background="{DynamicResource InputBackgroundBrush}"
-                                            BorderBrush="{DynamicResource CardBorderBrush}"
-                                            BorderThickness="1"
-                                            CornerRadius="10"
-                                            Padding="10,6"
-                                            Margin="0,0,0,6">
+                                        BorderBrush="{DynamicResource CardBorderBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="10"
+                                        Padding="10,6"
+                                        Margin="0,0,0,6">
 
                                         <Grid ColumnDefinitions="*,Auto">
 
                                             <TextBlock Grid.Column="0"
-                                                       Text="{Binding Name}"
-                                                       FontFamily="{DynamicResource BodyFont}"
-                                                       FontSize="14"
-                                                       Foreground="{DynamicResource PrimaryTextBrush}"
-                                                       VerticalAlignment="Center"
-                                                       TextWrapping="Wrap"/>
+                                                Text="{Binding Name}"
+                                                FontFamily="{DynamicResource BodyFont}"
+                                                FontSize="14"
+                                                Foreground="{DynamicResource PrimaryTextBrush}"
+                                                VerticalAlignment="Center"
+                                                TextWrapping="Wrap" />
 
                                             <Button Grid.Column="1"
-                                                    Content="✕"
-                                                    FontFamily="{DynamicResource BodyFont}"
-                                                    FontSize="15"
-                                                    Background="Transparent"
-                                                    BorderThickness="0"
-                                                    Foreground="{DynamicResource ErrorBrush}"
-                                                    Padding="8,4"
-                                                    Command="{Binding $parent[ListBox].DataContext.RemoveSubTaskCommand}"
-                                                    CommandParameter="{Binding}"/>
+                                                Content="✕"
+                                                FontFamily="{DynamicResource BodyFont}"
+                                                FontSize="15"
+                                                Background="Transparent"
+                                                BorderThickness="0"
+                                                Foreground="{DynamicResource ErrorBrush}"
+                                                Padding="8,4"
+                                                Command="{Binding $parent[ListBox].DataContext.RemoveSubTaskCommand}"
+                                                CommandParameter="{Binding}" />
                                         </Grid>
                                     </Border>
                                 </DataTemplate>
@@ -248,24 +248,24 @@
             </ScrollViewer>
 
             <Border Grid.Row="2"
-                    Background="{DynamicResource PanelBackgroundBrush}"
-                    BorderBrush="{DynamicResource CardBorderBrush}"
-                    BorderThickness="0,1,0,0"
-                    Padding="24,16,24,22">
+                Background="{DynamicResource PanelBackgroundBrush}"
+                BorderBrush="{DynamicResource CardBorderBrush}"
+                BorderThickness="0,1,0,0"
+                Padding="24,16,24,22">
 
                 <Grid ColumnDefinitions="Auto,*"
-                      ColumnSpacing="12">
+                    ColumnSpacing="12">
 
                     <Button Grid.Column="0"
-                            Classes="secondary"
-                            Content="Cancel"
-                            Padding="20,14"
-                            Click="CancelButtonClick"/>
+                        Classes="secondary"
+                        Content="Cancel"
+                        Padding="20,14"
+                        Click="CancelButtonClick" />
 
                     <Button Grid.Column="1"
-                            Classes="primary"
-                            Content="Save Task"
-                            Click="SaveButtonClick"/>
+                        Classes="primary"
+                        Content="Save Task"
+                        Click="SaveButtonClick" />
                 </Grid>
             </Border>
 

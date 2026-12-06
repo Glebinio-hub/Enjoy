@@ -1,73 +1,72 @@
-
 <UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:vm="using:EnjoyApp.ViewModels"
-             mc:Ignorable="d"
-             d:DesignWidth="320"
-             d:DesignHeight="360"
-             x:DataType="vm:CreateSubTaskViewModel"
-             x:Class="EnjoyApp.Views.CreateSubTaskView"
-             Background="{DynamicResource PageBackgroundBrush}">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:EnjoyApp.ViewModels"
+    mc:Ignorable="d"
+    d:DesignWidth="320"
+    d:DesignHeight="360"
+    x:DataType="vm:CreateSubTaskViewModel"
+    x:Class="EnjoyApp.Views.CreateSubTaskView"
+    Background="{DynamicResource PageBackgroundBrush}">
 
     <UserControl.Styles>
 
         <Style Selector="TextBox">
             <Setter Property="FontFamily"
-                    Value="{DynamicResource BodyFont}"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}"/>
-            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
-            <Setter Property="WatermarkForeground" Value="{DynamicResource PlaceholderTextBrush}"/>
-            <Setter Property="CaretBrush" Value="{DynamicResource PrimaryTextBrush}"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="12"/>
-            <Setter Property="Padding" Value="14,12"/>
+                Value="{DynamicResource BodyFont}" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+            <Setter Property="WatermarkForeground" Value="{DynamicResource PlaceholderTextBrush}" />
+            <Setter Property="CaretBrush" Value="{DynamicResource PrimaryTextBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="14,12" />
         </Style>
 
 
         <Style Selector="Button.time-chip">
             <Setter Property="FontFamily"
-                    Value="{DynamicResource BodyFont}"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}"/>
-            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="12"/>
-            <Setter Property="Padding" Value="14,12"/>
-            <Setter Property="HorizontalAlignment" Value="Stretch"/>
-            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                Value="{DynamicResource BodyFont}" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="14,12" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
         </Style>
 
 
         <Style Selector="Button.secondary">
             <Setter Property="FontFamily"
-                    Value="{DynamicResource BodyFont}"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="Background" Value="{DynamicResource AccentSubtleBrush}"/>
-            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="CornerRadius" Value="12"/>
-            <Setter Property="Padding" Value="14,11"/>
+                Value="{DynamicResource BodyFont}" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Background" Value="{DynamicResource AccentSubtleBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="14,11" />
         </Style>
 
 
         <Style Selector="Button.primary">
             <Setter Property="FontFamily"
-                    Value="{DynamicResource BodyFont}"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
-            <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="CornerRadius" Value="12"/>
-            <Setter Property="Padding" Value="20,14"/>
-            <Setter Property="HorizontalAlignment" Value="Stretch"/>
-            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                Value="{DynamicResource BodyFont}" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="20,14" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
         </Style>
 
     </UserControl.Styles>
@@ -77,76 +76,76 @@
     </UserControl.DataContext>
 
     <Grid RowDefinitions="*,Auto"
-          Margin="24,22,24,18">
+        Margin="24,22,24,18">
 
         <!-- Content -->
         <StackPanel Grid.Row="0"
-                    Spacing="14">
+            Spacing="14">
 
             <!-- Header -->
             <StackPanel Spacing="4">
                 <TextBlock Classes="section-title" Text="Add a subtask"
-                           Foreground="{DynamicResource BurgundyBrush}"/>
+                    Foreground="{DynamicResource BurgundyBrush}" />
 
                 <TextBlock Text="Small steps make the day easier."
-                           FontSize="12"
-                           Foreground="{DynamicResource MutedTextBrush}"
-                           TextWrapping="Wrap"/>
+                    FontSize="12"
+                    Foreground="{DynamicResource MutedTextBrush}"
+                    TextWrapping="Wrap" />
             </StackPanel>
 
             <!-- Name -->
             <StackPanel Spacing="6">
-                <TextBox Watermark="What needs to be done?"
-                         Text="{Binding Name, Mode=TwoWay}"/>
+                <TextBox PlaceholderText="What needs to be done?"
+                    Text="{Binding Name, Mode=TwoWay}" />
 
                 <TextBlock Text="{Binding ValidationMessage}"
-                           Foreground="{DynamicResource ErrorBrush}"
-                           FontSize="12"
-                           TextWrapping="Wrap"/>
+                    Foreground="{DynamicResource ErrorBrush}"
+                    FontSize="12"
+                    TextWrapping="Wrap" />
             </StackPanel>
 
             <!-- Time selection -->
-              <StackPanel Spacing="9">
+            <StackPanel Spacing="9">
 
-                        <TextBlock Classes="micro-label" Text="TIME"
-                                   Foreground="{DynamicResource SecondaryTextBrush}"/>
+                <TextBlock Classes="micro-label" Text="TIME"
+                    Foreground="{DynamicResource SecondaryTextBrush}" />
 
-                        <Grid ColumnDefinitions="*,*"
-                              ColumnSpacing="12">
+                <Grid ColumnDefinitions="*,*"
+                    ColumnSpacing="12">
 
-                            <Button Grid.Column="0"
-                                    Classes="time-chip"
-                                    Content="{Binding StartTime, StringFormat='Start: {0:HH:mm}'}"
-                                    Click="StartTimeButtonClick"/>
+                    <Button Grid.Column="0"
+                        Classes="time-chip"
+                        Content="{Binding StartTime, StringFormat='Start: {0:HH:mm}'}"
+                        Click="StartTimeButtonClick" />
 
-                            <Button Grid.Column="1"
-                                    Classes="time-chip"
-                                    Content="{Binding EndTime, StringFormat='End: {0:HH:mm}'}"
-                                    Click="EndTimeButtonClick"/>
-                        </Grid>
-                    </StackPanel>
+                    <Button Grid.Column="1"
+                        Classes="time-chip"
+                        Content="{Binding EndTime, StringFormat='End: {0:HH:mm}'}"
+                        Click="EndTimeButtonClick" />
+                </Grid>
+            </StackPanel>
 
         </StackPanel>
 
         <!-- Actions -->
         <Grid Grid.Row="1"
-              ColumnDefinitions="*,*"
-              ColumnSpacing="12"
-              Margin="0,18,0,0">
+            ColumnDefinitions="*,*"
+            ColumnSpacing="12"
+            Margin="0,18,0,0">
 
             <Button Grid.Column="0"
-                    Classes="secondary"
-                    Content="Cancel"
-                    HorizontalAlignment="Stretch"
-                    HorizontalContentAlignment="Center"
-                    Click="CancelButtonClick"/>
+                Classes="secondary"
+                Content="Cancel"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Center"
+                Click="CancelButtonClick" />
 
             <Button Grid.Column="1"
-                    Classes="primary"
-                    Content="Add subtask"
-                    HorizontalAlignment="Stretch"
-                    HorizontalContentAlignment="Center"
-                    Command="{Binding AddSubTaskCommand}"/>
+                Classes="primary"
+                Content="Add subtask"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Center"
+                Command="{Binding AddSubTaskCommand}" />
 
         </Grid>
 

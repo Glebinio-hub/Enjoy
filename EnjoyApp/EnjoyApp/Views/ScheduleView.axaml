@@ -1,152 +1,151 @@
-
 <UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:vm="using:EnjoyApp.ViewModels"
-             xmlns:models="using:EnjoyApp.Models"
-             xmlns:views="using:EnjoyApp.Views"
-             xmlns:controls="using:EnjoyApp.Controls"
-             mc:Ignorable="d"
-             x:Class="EnjoyApp.Views.ScheduleView"
-             x:DataType="vm:ScheduleViewModel">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:EnjoyApp.ViewModels"
+    xmlns:models="using:EnjoyApp.Models"
+    xmlns:views="using:EnjoyApp.Views"
+    xmlns:controls="using:EnjoyApp.Controls"
+    mc:Ignorable="d"
+    x:Class="EnjoyApp.Views.ScheduleView"
+    x:DataType="vm:ScheduleViewModel">
 
     <UserControl.Styles>
 
         <!-- HEADINGS -->
 
         <Style Selector="TextBlock.overline">
-            <Setter Property="FontSize" Value="11"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="Foreground"
-                    Value="{DynamicResource SecondaryTextBrush}"/>
+                Value="{DynamicResource SecondaryTextBrush}" />
         </Style>
 
         <!-- DATE STRIP -->
 
         <Style Selector="ListBox.date-strip">
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
         </Style>
 
         <Style Selector="Button.icon-button">
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="BorderBrush" Value="Transparent"/>
-            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
         </Style>
 
         <Style Selector="Button.icon-button:pointerover">
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
         </Style>
 
         <Style Selector="Button.icon-button:pressed">
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
         </Style>
 
         <Style Selector="ListBox.date-strip ListBoxItem">
-            <Setter Property="Padding" Value="0"/>
-            <Setter Property="Margin" Value="0,0,8,0"/>
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
         </Style>
 
         <Style Selector="ListBox.date-strip ListBoxItem:selected">
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
         </Style>
 
         <Style Selector="Border.date-card">
             <Setter Property="Background"
-                    Value="{DynamicResource CardBackgroundBrush}"/>
+                Value="{DynamicResource CardBackgroundBrush}" />
             <Setter Property="BorderBrush"
-                    Value="{DynamicResource CardBorderBrush}"/>
+                Value="{DynamicResource CardBorderBrush}" />
         </Style>
 
         <Style Selector="Border.date-card.selected">
             <Setter Property="Background"
-                    Value="{DynamicResource AccentBrush}"/>
+                Value="{DynamicResource AccentBrush}" />
             <Setter Property="BorderBrush"
-                    Value="{DynamicResource AccentBrush}"/>
+                Value="{DynamicResource AccentBrush}" />
         </Style>
 
         <Style Selector="TextBlock.date-weekday">
             <Setter Property="Foreground"
-                    Value="{DynamicResource SecondaryTextBrush}"/>
-            <Setter Property="FontSize" Value="10"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="HorizontalAlignment" Value="Center"/>
+                Value="{DynamicResource SecondaryTextBrush}" />
+            <Setter Property="FontSize" Value="10" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
         </Style>
 
         <Style Selector="TextBlock.date-weekday.selected">
             <Setter Property="Foreground"
-                    Value="{DynamicResource OnAccentBrush}"/>
+                Value="{DynamicResource OnAccentBrush}" />
         </Style>
 
         <Style Selector="TextBlock.date-number">
             <Setter Property="Foreground"
-                    Value="{DynamicResource PrimaryTextBrush}"/>
-            <Setter Property="FontSize" Value="20"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="HorizontalAlignment" Value="Center"/>
+                Value="{DynamicResource PrimaryTextBrush}" />
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
         </Style>
 
         <Style Selector="TextBlock.date-number.selected">
             <Setter Property="Foreground"
-                    Value="{DynamicResource OnAccentBrush}"/>
+                Value="{DynamicResource OnAccentBrush}" />
         </Style>
 
         <Style Selector="Ellipse.today-dot">
             <Setter Property="Fill"
-                    Value="{DynamicResource AccentBrush}"/>
+                Value="{DynamicResource AccentBrush}" />
         </Style>
 
         <Style Selector="Ellipse.today-dot.selected">
             <Setter Property="Fill"
-                    Value="{DynamicResource OnAccentBrush}"/>
+                Value="{DynamicResource OnAccentBrush}" />
         </Style>
 
         <!-- TASK CARDS -->
 
         <Style Selector="TextBlock.task-name">
             <Setter Property="Foreground"
-                    Value="{DynamicResource PrimaryTextBrush}"/>
+                Value="{DynamicResource PrimaryTextBrush}" />
         </Style>
 
         <Style Selector="TextBlock.task-name.completed">
             <Setter Property="Foreground"
-                    Value="{DynamicResource CompletedTextBrush}"/>
-            <Setter Property="TextDecorations" Value="Strikethrough"/>
+                Value="{DynamicResource CompletedTextBrush}" />
+            <Setter Property="TextDecorations" Value="Strikethrough" />
         </Style>
 
         <Style Selector="ToggleButton.task-completion">
-            <Setter Property="Width" Value="30"/>
-            <Setter Property="Height" Value="30"/>
-            <Setter Property="MinWidth" Value="30"/>
-            <Setter Property="MinHeight" Value="30"/>
-            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Width" Value="30" />
+            <Setter Property="Height" Value="30" />
+            <Setter Property="MinWidth" Value="30" />
+            <Setter Property="MinHeight" Value="30" />
+            <Setter Property="Padding" Value="0" />
             <Setter Property="Background"
-                    Value="{DynamicResource CardBackgroundBrush}"/>
+                Value="{DynamicResource CardBackgroundBrush}" />
             <Setter Property="BorderBrush"
-                    Value="{DynamicResource CheckboxBorderBrush}"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="15"/>
-            <Setter Property="HorizontalContentAlignment" Value="Center"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
+                Value="{DynamicResource CheckboxBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="15" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
 
             <Setter Property="Template">
                 <ControlTemplate>
                     <Border Background="{TemplateBinding Background}"
-                            BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{TemplateBinding CornerRadius}">
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}">
 
                         <ContentPresenter
                             Content="{TemplateBinding Content}"
                             HorizontalAlignment="Center"
-                            VerticalAlignment="Center"/>
+                            VerticalAlignment="Center" />
 
                     </Border>
                 </ControlTemplate>
@@ -155,36 +154,36 @@
 
         <Style Selector="ToggleButton.task-completion:checked">
             <Setter Property="Background"
-                    Value="{DynamicResource AccentBrush}"/>
+                Value="{DynamicResource AccentBrush}" />
             <Setter Property="BorderBrush"
-                    Value="{DynamicResource AccentBrush}"/>
+                Value="{DynamicResource AccentBrush}" />
         </Style>
 
         <!-- CUSTOM CALENDAR -->
 
         <Style Selector="Button.enjoy-calendar-day">
-            <Setter Property="Height" Value="40"/>
-            <Setter Property="Padding" Value="0"/>
-            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Height" Value="40" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="CornerRadius" Value="10" />
             <Setter Property="Background"
-                    Value="{DynamicResource PageBackgroundBrush}"/>
+                Value="{DynamicResource PageBackgroundBrush}" />
             <Setter Property="Foreground"
-                    Value="{DynamicResource PrimaryTextBrush}"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="HorizontalContentAlignment" Value="Center"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
+                Value="{DynamicResource PrimaryTextBrush}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
 
             <Setter Property="Template">
                 <ControlTemplate>
                     <Border Background="{TemplateBinding Background}"
-                            BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{TemplateBinding CornerRadius}">
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}">
 
                         <ContentPresenter
                             Content="{TemplateBinding Content}"
                             HorizontalContentAlignment="Center"
-                            VerticalContentAlignment="Center"/>
+                            VerticalContentAlignment="Center" />
 
                     </Border>
                 </ControlTemplate>
@@ -193,52 +192,52 @@
 
         <Style Selector="Button.enjoy-calendar-day.today">
             <Setter Property="BorderBrush"
-                    Value="{DynamicResource AccentBrush}"/>
-            <Setter Property="BorderThickness" Value="1.5"/>
+                Value="{DynamicResource AccentBrush}" />
+            <Setter Property="BorderThickness" Value="1.5" />
         </Style>
 
         <Style Selector="Button.enjoy-calendar-day.selected">
             <Setter Property="Background"
-                    Value="{DynamicResource AccentBrush}"/>
+                Value="{DynamicResource AccentBrush}" />
             <Setter Property="Foreground"
-                    Value="{DynamicResource OnAccentBrush}"/>
+                Value="{DynamicResource OnAccentBrush}" />
         </Style>
 
         <Style Selector="TextBlock.calendar-weekday">
             <Setter Property="FontFamily"
-                    Value="{DynamicResource BodyFont}"/>
-            <Setter Property="FontSize" Value="11"/>
+                Value="{DynamicResource BodyFont}" />
+            <Setter Property="FontSize" Value="11" />
             <Setter Property="Foreground"
-                    Value="{DynamicResource SecondaryTextBrush}"/>
-            <Setter Property="HorizontalAlignment" Value="Center"/>
-            <Setter Property="TextAlignment" Value="Center"/>
+                Value="{DynamicResource SecondaryTextBrush}" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="TextAlignment" Value="Center" />
         </Style>
 
         <!-- TIMELINE: NEW -->
 
         <Style Selector="TextBlock.timeline-hour">
             <Setter Property="FontFamily"
-                    Value="{DynamicResource BodyFont}"/>
-            <Setter Property="FontSize" Value="11"/>
+                Value="{DynamicResource BodyFont}" />
+            <Setter Property="FontSize" Value="11" />
             <Setter Property="Foreground"
-                    Value="{DynamicResource SecondaryTextBrush}"/>
+                Value="{DynamicResource SecondaryTextBrush}" />
         </Style>
 
         <Style Selector="Border.timeline-line">
             <Setter Property="Background"
-                    Value="{DynamicResource CardBorderBrush}"/>
+                Value="{DynamicResource CardBorderBrush}" />
         </Style>
 
         <Style Selector="Button.timeline-task">
             <Setter Property="Background"
-                    Value="{DynamicResource AccentSubtleBrush}"/>
+                Value="{DynamicResource AccentSubtleBrush}" />
             <Setter Property="Foreground"
-                    Value="{DynamicResource PrimaryTextBrush}"/>
+                Value="{DynamicResource PrimaryTextBrush}" />
             <Setter Property="BorderBrush"
-                    Value="{DynamicResource AccentBrush}"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="10"/>
-            <Setter Property="Padding" Value="10,5"/>
+                Value="{DynamicResource AccentBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="10,5" />
         </Style>
 
     </UserControl.Styles>
@@ -252,50 +251,50 @@
         <Border Background="{DynamicResource PageBackgroundBrush}">
 
             <ScrollViewer VerticalScrollBarVisibility="Auto"
-                          HorizontalScrollBarVisibility="Disabled">
+                HorizontalScrollBarVisibility="Disabled">
 
                 <StackPanel Margin="24,28,24,28"
-                            Spacing="24">
+                    Spacing="24">
 
                     <!-- HEADER -->
 
                     <StackPanel Spacing="6">
 
                         <TextBlock Classes="overline"
-                                   Text="YOUR SCHEDULE"/>
+                            Text="YOUR SCHEDULE" />
 
                         <TextBlock Classes="page-title"
-                                   Text="Plan your day."
-                                   Foreground="{DynamicResource PrimaryTextBrush}"/>
+                            Text="Plan your day."
+                            Foreground="{DynamicResource PrimaryTextBrush}" />
 
                         <Grid ColumnDefinitions="*,Auto,Auto"
-                              ColumnSpacing="12">
+                            ColumnSpacing="12">
 
                             <TextBlock Grid.Column="0"
-                                       Text="{Binding SelectedMonthLabel}"
-                                       FontSize="14"
-                                       Foreground="{DynamicResource SecondaryTextBrush}"
-                                       VerticalAlignment="Center"/>
+                                Text="{Binding SelectedMonthLabel}"
+                                FontSize="14"
+                                Foreground="{DynamicResource SecondaryTextBrush}"
+                                VerticalAlignment="Center" />
 
 
                             <Button Grid.Column="1"
-                                    Content="Today"
-                                    Click="GoToToday_Click"
-                                    Background="{DynamicResource AccentSubtleBrush}"
-                                    Foreground="{DynamicResource PrimaryTextBrush}"
-                                    BorderThickness="0"
-                                    CornerRadius="12"
-                                    Padding="12,10"/>
+                                Content="Today"
+                                Click="GoToToday_Click"
+                                Background="{DynamicResource AccentSubtleBrush}"
+                                Foreground="{DynamicResource PrimaryTextBrush}"
+                                BorderThickness="0"
+                                CornerRadius="12"
+                                Padding="12,10" />
 
                             <Button Grid.Column="1"
-                                    Content="Choose date"
-                                    Click="OpenCalendar_Click"
-                                    Background="{DynamicResource AccentSubtleBrush}"
-                                    Foreground="{DynamicResource PrimaryTextBrush}"
-                                    BorderThickness="0"
-                                    CornerRadius="12"
-                                    Padding="14,10"
-                                    HorizontalAlignment="Right"/>
+                                Content="Choose date"
+                                Click="OpenCalendar_Click"
+                                Background="{DynamicResource AccentSubtleBrush}"
+                                Foreground="{DynamicResource PrimaryTextBrush}"
+                                BorderThickness="0"
+                                CornerRadius="12"
+                                Padding="14,10"
+                                HorizontalAlignment="Right" />
 
                         </Grid>
 
@@ -304,28 +303,28 @@
                     <!-- HORIZONTAL DATE STRIP -->
 
                     <Grid Height="82"
-                          HorizontalAlignment="Stretch"
-                          ClipToBounds="True">
+                        HorizontalAlignment="Stretch"
+                        ClipToBounds="True">
 
                         <ListBox x:Name="DateStrip"
-                                 Classes="date-strip"
-                                 ItemsSource="{Binding Dates}"
-                                 SelectedItem="{Binding SelectedDateItem, Mode=TwoWay}"
-                                 Height="82"
-                                 HorizontalAlignment="Stretch"
-                                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                                 ScrollViewer.VerticalScrollBarVisibility="Disabled"
-                                 ScrollViewer.AllowAutoHide="True"
-                                 Loaded="DateStrip_OnLoaded">
+                            Classes="date-strip"
+                            ItemsSource="{Binding Dates}"
+                            SelectedItem="{Binding SelectedDateItem, Mode=TwoWay}"
+                            Height="82"
+                            HorizontalAlignment="Stretch"
+                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                            ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                            ScrollViewer.AllowAutoHide="True"
+                            Loaded="DateStrip_OnLoaded">
 
                             <ListBox.Styles>
 
                                 <Style Selector="ListBoxItem">
-                                    <Setter Property="Padding" Value="0"/>
-                                    <Setter Property="Margin" Value="0,0,8,0"/>
-                                    <Setter Property="Background" Value="Transparent"/>
-                                    <Setter Property="BorderThickness" Value="0"/>
-                                    <Setter Property="FocusAdorner" Value="{x:Null}"/>
+                                    <Setter Property="Padding" Value="0" />
+                                    <Setter Property="Margin" Value="0,0,8,0" />
+                                    <Setter Property="Background" Value="Transparent" />
+                                    <Setter Property="BorderThickness" Value="0" />
+                                    <Setter Property="FocusAdorner" Value="{x:Null}" />
 
                                     <Setter Property="Template">
                                         <ControlTemplate>
@@ -333,7 +332,7 @@
                                                 Content="{TemplateBinding Content}"
                                                 ContentTemplate="{TemplateBinding ContentTemplate}"
                                                 HorizontalContentAlignment="Stretch"
-                                                VerticalContentAlignment="Stretch"/>
+                                                VerticalContentAlignment="Stretch" />
                                         </ControlTemplate>
                                     </Setter>
                                 </Style>
@@ -342,7 +341,7 @@
 
                             <ListBox.ItemsPanel>
                                 <ItemsPanelTemplate>
-                                    <StackPanel Orientation="Horizontal"/>
+                                    <StackPanel Orientation="Horizontal" />
                                 </ItemsPanelTemplate>
                             </ListBox.ItemsPanel>
 
@@ -351,30 +350,30 @@
                                 <DataTemplate x:DataType="vm:ScheduleDateItem">
 
                                     <Border Classes="date-card"
-                                            Classes.selected="{Binding IsSelected}"
-                                            Width="56"
-                                            Height="76"
-                                            CornerRadius="16"
-                                            BorderThickness="1"
-                                            Padding="4">
+                                        Classes.selected="{Binding IsSelected}"
+                                        Width="56"
+                                        Height="76"
+                                        CornerRadius="16"
+                                        BorderThickness="1"
+                                        Padding="4">
 
                                         <StackPanel VerticalAlignment="Center"
-                                                    HorizontalAlignment="Center"
-                                                    Spacing="6">
+                                            HorizontalAlignment="Center"
+                                            Spacing="6">
 
                                             <TextBlock Classes="date-weekday"
-                                                       Classes.selected="{Binding IsSelected}"
-                                                       Text="{Binding DayLabel}"/>
+                                                Classes.selected="{Binding IsSelected}"
+                                                Text="{Binding DayLabel}" />
 
                                             <TextBlock Classes="date-number"
-                                                       Classes.selected="{Binding IsSelected}"
-                                                       Text="{Binding DayNumber}"/>
+                                                Classes.selected="{Binding IsSelected}"
+                                                Text="{Binding DayNumber}" />
 
                                             <Ellipse Classes="today-dot"
-                                                     Classes.selected="{Binding IsSelected}"
-                                                     Width="4"
-                                                     Height="4"
-                                                     IsVisible="{Binding IsToday}"/>
+                                                Classes.selected="{Binding IsSelected}"
+                                                Width="4"
+                                                Height="4"
+                                                IsVisible="{Binding IsToday}" />
 
                                         </StackPanel>
 
@@ -391,53 +390,53 @@
                     <!-- SELECTED DAY -->
 
                     <Grid ColumnDefinitions="*,Auto,Auto"
-                          ColumnSpacing="10">
+                        ColumnSpacing="10">
 
                         <StackPanel Grid.Column="0"
-                                    Spacing="5">
+                            Spacing="5">
 
                             <TextBlock Classes="section-title"
-                                       Text="Your day"
-                                       Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                Text="Your day"
+                                Foreground="{DynamicResource PrimaryTextBrush}" />
 
                             <TextBlock Text="{Binding SelectedDateHeading}"
-                                       FontSize="13"
-                                       Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                FontSize="13"
+                                Foreground="{DynamicResource SecondaryTextBrush}" />
 
                         </StackPanel>
 
                         <Border Grid.Column="1"
-                                Background="{DynamicResource AccentSubtleBrush}"
-                                CornerRadius="12"
-                                Padding="12,8"
-                                VerticalAlignment="Center">
+                            Background="{DynamicResource AccentSubtleBrush}"
+                            CornerRadius="12"
+                            Padding="12,8"
+                            VerticalAlignment="Center">
 
                             <TextBlock Text="{Binding CompletedTasksText}"
-                                       Foreground="{DynamicResource AccentBrush}"
-                                       FontSize="14"
-                                       FontWeight="SemiBold"/>
+                                Foreground="{DynamicResource AccentBrush}"
+                                FontSize="14"
+                                FontWeight="SemiBold" />
 
                         </Border>
 
                         <Button Grid.Column="2"
-                                Content="+ Add"
-                                Click="AddTask_Click"
-                                Background="{DynamicResource AccentBrush}"
-                                Foreground="{DynamicResource OnAccentBrush}"
-                                BorderThickness="0"
-                                CornerRadius="12"
-                                Padding="14,9"
-                                VerticalAlignment="Center"/>
+                            Content="+ Add"
+                            Click="AddTask_Click"
+                            Background="{DynamicResource AccentBrush}"
+                            Foreground="{DynamicResource OnAccentBrush}"
+                            BorderThickness="0"
+                            CornerRadius="12"
+                            Padding="14,9"
+                            VerticalAlignment="Center" />
 
                     </Grid>
 
                     <!-- TIMELINE: NEW -->
 
                     <Border Background="{DynamicResource CardBackgroundBrush}"
-                            BorderBrush="{DynamicResource CardBorderBrush}"
-                            BorderThickness="1"
-                            CornerRadius="20"
-                            Padding="14">
+                        BorderBrush="{DynamicResource CardBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="20"
+                        Padding="14">
 
                         <StackPanel Spacing="12">
 
@@ -446,44 +445,44 @@
                                 <StackPanel Spacing="3">
 
                                     <TextBlock Text="Daily timeline"
-                                               FontSize="16"
-                                               FontWeight="SemiBold"
-                                               Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                        FontSize="16"
+                                        FontWeight="SemiBold"
+                                        Foreground="{DynamicResource PrimaryTextBrush}" />
 
                                     <TextBlock Text="Your plans throughout the day"
-                                               FontSize="12"
-                                               Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                        FontSize="12"
+                                        Foreground="{DynamicResource SecondaryTextBrush}" />
 
                                 </StackPanel>
 
                                 <Border Grid.Column="1"
-                                        Background="{DynamicResource AccentSubtleBrush}"
-                                        CornerRadius="10"
-                                        Padding="10,6"
-                                        VerticalAlignment="Center">
+                                    Background="{DynamicResource AccentSubtleBrush}"
+                                    CornerRadius="10"
+                                    Padding="10,6"
+                                    VerticalAlignment="Center">
 
                                     <TextBlock Text="24 hours"
-                                               FontSize="11"
-                                               FontWeight="Medium"
-                                               Foreground="{DynamicResource AccentBrush}"/>
+                                        FontSize="11"
+                                        FontWeight="Medium"
+                                        Foreground="{DynamicResource AccentBrush}" />
 
                                 </Border>
 
                             </Grid>
 
                             <ScrollViewer Height="420"
-                                          x:Name="TimeLineScrollViewer"
-                                          Loaded="TimelineScrollViewer_Loaded"
-                                          VerticalScrollBarVisibility="Auto"
-                                          HorizontalScrollBarVisibility="Disabled">
+                                x:Name="TimeLineScrollViewer"
+                                Loaded="TimelineScrollViewer_Loaded"
+                                VerticalScrollBarVisibility="Auto"
+                                HorizontalScrollBarVisibility="Disabled">
 
                                 <Canvas x:Name="TimelineCanvas"
-                                        Height="1440"
-                                        MinWidth="230"
-                                        HorizontalAlignment="Stretch"
-                                        Background="Transparent"
-                                        Loaded="TimelineCanvas_Loaded"
-                                        SizeChanged="TimelineCanvas_SizeChanged"/>
+                                    Height="1440"
+                                    MinWidth="230"
+                                    HorizontalAlignment="Stretch"
+                                    Background="Transparent"
+                                    Loaded="TimelineCanvas_Loaded"
+                                    SizeChanged="TimelineCanvas_SizeChanged" />
 
                             </ScrollViewer>
 
@@ -494,22 +493,23 @@
                     <!-- EMPTY STATE -->
 
                     <Border IsVisible="{Binding HasNoTasks}"
-                            Background="{DynamicResource CardBackgroundBrush}"
-                            BorderBrush="{DynamicResource CardBorderBrush}"
-                            BorderThickness="1"
-                            CornerRadius="20"
-                            Padding="22">
+                        Background="{DynamicResource CardBackgroundBrush}"
+                        BorderBrush="{DynamicResource CardBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="20"
+                        Padding="22">
 
                         <StackPanel Spacing="8">
 
                             <TextBlock Classes="section-title"
-                                       Text="A little breathing room."
-                                       Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                Text="A little breathing room."
+                                Foreground="{DynamicResource PrimaryTextBrush}" />
 
-                            <TextBlock Text="Nothing planned for this day yet. Keep it open or add a small step when you're ready."
-                                       FontSize="13"
-                                       Foreground="{DynamicResource SecondaryTextBrush}"
-                                       TextWrapping="Wrap"/>
+                            <TextBlock
+                                Text="Nothing planned for this day yet. Keep it open or add a small step when you're ready."
+                                FontSize="13"
+                                Foreground="{DynamicResource SecondaryTextBrush}"
+                                TextWrapping="Wrap" />
 
                         </StackPanel>
 
@@ -518,64 +518,64 @@
                     <!-- TASK LIST -->
 
                     <ItemsControl ItemsSource="{Binding TasksForSelectedDate}"
-                                  IsVisible="{Binding HasTasks}">
+                        IsVisible="{Binding HasTasks}">
 
                         <ItemsControl.ItemTemplate>
 
                             <DataTemplate x:DataType="models:TaskItem">
 
                                 <Border Background="{DynamicResource CardBackgroundBrush}"
-                                        BorderBrush="{DynamicResource CardBorderBrush}"
-                                        BorderThickness="1"
-                                        CornerRadius="18"
-                                        Padding="16"
-                                        Margin="0,0,0,10">
+                                    BorderBrush="{DynamicResource CardBorderBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="18"
+                                    Padding="16"
+                                    Margin="0,0,0,10">
 
                                     <Grid ColumnDefinitions="4,*,Auto,Auto,Auto"
-                                          ColumnSpacing="10">
+                                        ColumnSpacing="10">
 
                                         <!-- ACCENT -->
 
                                         <Border Grid.Column="0"
-                                                Background="{DynamicResource AccentBrush}"
-                                                CornerRadius="2"/>
+                                            Background="{DynamicResource AccentBrush}"
+                                            CornerRadius="2" />
 
                                         <!-- TASK INFORMATION -->
 
                                         <StackPanel Grid.Column="1"
-                                                    Spacing="6">
+                                            Spacing="6">
 
                                             <StackPanel Orientation="Horizontal"
-                                                        Spacing="6"
-                                                        IsVisible="{Binding HasTime}">
+                                                Spacing="6"
+                                                IsVisible="{Binding HasTime}">
 
                                                 <Path Width="14"
-                                                      Height="14"
-                                                      Stretch="Uniform"
-                                                      Fill="Transparent"
-                                                      Stroke="{DynamicResource MutedAccentBrush}"
-                                                      StrokeThickness="1.5"
-                                                      Data="M12,2 A10,10 0 1 0 12,22 A10,10 0 1 0 12,2 M12,6 L12,12 L16,14"/>
+                                                    Height="14"
+                                                    Stretch="Uniform"
+                                                    Fill="Transparent"
+                                                    Stroke="{DynamicResource MutedAccentBrush}"
+                                                    StrokeThickness="1.5"
+                                                    Data="M12,2 A10,10 0 1 0 12,22 A10,10 0 1 0 12,2 M12,6 L12,12 L16,14" />
 
                                                 <TextBlock Text="{Binding TimeRangeText}"
-                                                           FontSize="12"
-                                                           FontWeight="SemiBold"
-                                                           Foreground="{DynamicResource MutedAccentBrush}"
-                                                           VerticalAlignment="Center"/>
+                                                    FontSize="12"
+                                                    FontWeight="SemiBold"
+                                                    Foreground="{DynamicResource MutedAccentBrush}"
+                                                    VerticalAlignment="Center" />
 
                                             </StackPanel>
 
                                             <TextBlock Classes="task-name"
-                                                       Classes.completed="{Binding IsCompleted}"
-                                                       Text="{Binding Name}"
-                                                       FontSize="16"
-                                                       FontWeight="SemiBold"
-                                                       TextWrapping="Wrap"/>
+                                                Classes.completed="{Binding IsCompleted}"
+                                                Text="{Binding Name}"
+                                                FontSize="16"
+                                                FontWeight="SemiBold"
+                                                TextWrapping="Wrap" />
 
                                             <TextBlock Text="{Binding Description}"
-                                                       FontSize="13"
-                                                       Foreground="{DynamicResource SecondaryTextBrush}"
-                                                       TextWrapping="Wrap"/>
+                                                FontSize="13"
+                                                Foreground="{DynamicResource SecondaryTextBrush}"
+                                                TextWrapping="Wrap" />
 
                                         </StackPanel>
 
@@ -586,73 +586,77 @@
                                             IsChecked="{Binding IsCompleted, Mode=OneWay}"
                                             IsCheckedChanged="TaskCompleted_Click"
                                             VerticalAlignment="Center"
-                                            HorizontalAlignment="Center"/>
+                                            HorizontalAlignment="Center" />
 
                                         <!-- EDIT -->
 
                                         <Button Grid.Column="2"
-                                                Click="EditTask_Click"
-                                                Width="30"
-                                                Height="30"
-                                                Padding="0"
-                                                Background="Transparent"
-                                                BorderThickness="0"
-                                                Focusable="False"
-                                                HorizontalContentAlignment="Center"
-                                                VerticalContentAlignment="Center"
-                                                ToolTip.Tip="Edit task">
+                                            Click="EditTask_Click"
+                                            Width="30"
+                                            Height="30"
+                                            Padding="0"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            Focusable="False"
+                                            HorizontalContentAlignment="Center"
+                                            VerticalContentAlignment="Center"
+                                            ToolTip.Tip="Edit task">
 
                                             <Button.Template>
                                                 <ControlTemplate>
                                                     <ContentPresenter
                                                         Content="{TemplateBinding Content}"
                                                         HorizontalAlignment="Center"
-                                                        VerticalAlignment="Center"/>
+                                                        VerticalAlignment="Center" />
                                                 </ControlTemplate>
                                             </Button.Template>
 
                                             <PathIcon Width="16"
-                                                      Height="16"
-                                                      Foreground="{DynamicResource TextSecondaryBrush}"
-                                                      Data="M12 20H21 M16.5 3.5A2.121 2.121 0 0 1 19.5 6.5L9 17L5 18L6 14Z"/>
+                                                Height="16"
+                                                Foreground="{DynamicResource TextSecondaryBrush}"
+                                                Data="M12 20H21 M16.5 3.5A2.121 2.121 0 0 1 19.5 6.5L9 17L5 18L6 14Z" />
 
                                         </Button>
 
                                         <!-- DELETE -->
 
                                         <Button Grid.Column="4"
-                                                Click="DeleteTask_Click"
-                                                Width="30"
-                                                Height="30"
-                                                Padding="0"
-                                                Background="Transparent"
-                                                BorderThickness="0"
-                                                CornerRadius="8"
-                                                HorizontalAlignment="Center"
-                                                VerticalAlignment="Center"
-                                                HorizontalContentAlignment="Center"
-                                                VerticalContentAlignment="Center"
-                                                Focusable="False"
-                                                ToolTip.Tip="Delete task">
+                                            Click="DeleteTask_Click"
+                                            Width="30"
+                                            Height="30"
+                                            Padding="0"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            CornerRadius="8"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            HorizontalContentAlignment="Center"
+                                            VerticalContentAlignment="Center"
+                                            Focusable="False"
+                                            ToolTip.Tip="Delete task">
 
                                             <Button.Styles>
-                                                <Style Selector="Button:pointerover /template/ ContentPresenter">
-                                                    <Setter Property="Background" Value="Transparent"/>
-                                                    <Setter Property="BorderThickness" Value="0"/>
+                                                <Style
+                                                    Selector="Button:pointerover /template/ ContentPresenter">
+                                                    <Setter Property="Background"
+                                                        Value="Transparent" />
+                                                    <Setter Property="BorderThickness" Value="0" />
                                                 </Style>
 
-                                                <Style Selector="Button:pressed /template/ ContentPresenter">
-                                                    <Setter Property="Background" Value="Transparent"/>
-                                                    <Setter Property="BorderThickness" Value="0"/>
+                                                <Style
+                                                    Selector="Button:pressed /template/ ContentPresenter">
+                                                    <Setter Property="Background"
+                                                        Value="Transparent" />
+                                                    <Setter Property="BorderThickness" Value="0" />
                                                 </Style>
                                             </Button.Styles>
 
                                             <TextBlock Text="×"
-                                                       FontSize="20"
-                                                       Foreground="{DynamicResource SecondaryTextBrush}"
-                                                       HorizontalAlignment="Center"
-                                                       VerticalAlignment="Center"
-                                                       TextAlignment="Center"/>
+                                                FontSize="20"
+                                                Foreground="{DynamicResource SecondaryTextBrush}"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                TextAlignment="Center" />
 
                                         </Button>
 
@@ -675,125 +679,125 @@
         <!-- CUSTOM ENJOY CALENDAR -->
 
         <Border IsVisible="{Binding IsCalendarOpen}"
-                Background="{DynamicResource PageBackgroundBrush}">
+            Background="{DynamicResource PageBackgroundBrush}">
 
             <ScrollViewer VerticalScrollBarVisibility="Auto"
-                          HorizontalScrollBarVisibility="Disabled">
+                HorizontalScrollBarVisibility="Disabled">
 
                 <StackPanel Margin="20,28,20,36"
-                            Spacing="24"
-                            MaxWidth="560"
-                            HorizontalAlignment="Stretch">
+                    Spacing="24"
+                    MaxWidth="560"
+                    HorizontalAlignment="Stretch">
 
                     <!-- CALENDAR HEADER -->
 
                     <Grid ColumnDefinitions="Auto,*"
-                          ColumnSpacing="12">
+                        ColumnSpacing="12">
 
                         <Button Grid.Column="0"
-                                Content="‹"
-                                Click="CloseCalendar_Click"
-                                Width="42"
-                                Height="42"
-                                Background="{DynamicResource AccentSubtleBrush}"
-                                Foreground="{DynamicResource PrimaryTextBrush}"
-                                BorderThickness="0"
-                                CornerRadius="12"/>
+                            Content="‹"
+                            Click="CloseCalendar_Click"
+                            Width="42"
+                            Height="42"
+                            Background="{DynamicResource AccentSubtleBrush}"
+                            Foreground="{DynamicResource PrimaryTextBrush}"
+                            BorderThickness="0"
+                            CornerRadius="12" />
 
                         <TextBlock Grid.Column="1"
-                                   Text="Choose a date"
-                                   FontFamily="{DynamicResource DisplayFont}"
-                                   FontSize="26"
-                                   Foreground="{DynamicResource PrimaryTextBrush}"
-                                   VerticalAlignment="Center"/>
+                            Text="Choose a date"
+                            FontFamily="{DynamicResource DisplayFont}"
+                            FontSize="26"
+                            Foreground="{DynamicResource PrimaryTextBrush}"
+                            VerticalAlignment="Center" />
 
                     </Grid>
 
                     <!-- CALENDAR CARD -->
 
                     <Border Background="{DynamicResource CardBackgroundBrush}"
-                            BorderBrush="{DynamicResource CardBorderBrush}"
-                            BorderThickness="1"
-                            CornerRadius="20"
-                            Padding="14">
+                        BorderBrush="{DynamicResource CardBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="20"
+                        Padding="14">
 
                         <StackPanel Spacing="18">
 
                             <!-- MONTH NAVIGATION -->
 
                             <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto"
-                                  ColumnSpacing="4">
+                                ColumnSpacing="4">
 
                                 <TextBlock Grid.Column="0"
-                                           Text="{Binding CalendarMonthTitle}"
-                                           FontFamily="{DynamicResource DisplayFont}"
-                                           FontSize="18"
-                                           Foreground="{DynamicResource PrimaryTextBrush}"
-                                           VerticalAlignment="Center"/>
+                                    Text="{Binding CalendarMonthTitle}"
+                                    FontFamily="{DynamicResource DisplayFont}"
+                                    FontSize="18"
+                                    Foreground="{DynamicResource PrimaryTextBrush}"
+                                    VerticalAlignment="Center" />
 
                                 <Button Grid.Column="1"
-                                        Content="«"
-                                        Click="PreviousYear_Click"
-                                        Padding="7"
-                                        BorderThickness="0"
-                                        Background="{DynamicResource AccentSubtleBrush}"
-                                        Foreground="{DynamicResource PrimaryTextBrush}"
-                                        CornerRadius="9"/>
+                                    Content="«"
+                                    Click="PreviousYear_Click"
+                                    Padding="7"
+                                    BorderThickness="0"
+                                    Background="{DynamicResource AccentSubtleBrush}"
+                                    Foreground="{DynamicResource PrimaryTextBrush}"
+                                    CornerRadius="9" />
 
                                 <Button Grid.Column="2"
-                                        Content="‹"
-                                        Click="PreviousCalendarMonth_Click"
-                                        Padding="7"
-                                        BorderThickness="0"
-                                        Background="{DynamicResource AccentSubtleBrush}"
-                                        Foreground="{DynamicResource PrimaryTextBrush}"
-                                        CornerRadius="9"/>
+                                    Content="‹"
+                                    Click="PreviousCalendarMonth_Click"
+                                    Padding="7"
+                                    BorderThickness="0"
+                                    Background="{DynamicResource AccentSubtleBrush}"
+                                    Foreground="{DynamicResource PrimaryTextBrush}"
+                                    CornerRadius="9" />
 
                                 <Button Grid.Column="3"
-                                        Content="›"
-                                        Click="NextCalendarMonth_Click"
-                                        Padding="7"
-                                        BorderThickness="0"
-                                        Background="{DynamicResource AccentSubtleBrush}"
-                                        Foreground="{DynamicResource PrimaryTextBrush}"
-                                        CornerRadius="9"/>
+                                    Content="›"
+                                    Click="NextCalendarMonth_Click"
+                                    Padding="7"
+                                    BorderThickness="0"
+                                    Background="{DynamicResource AccentSubtleBrush}"
+                                    Foreground="{DynamicResource PrimaryTextBrush}"
+                                    CornerRadius="9" />
 
                                 <Button Grid.Column="4"
-                                        Content="»"
-                                        Click="NextYear_Click"
-                                        Padding="7"
-                                        BorderThickness="0"
-                                        Background="{DynamicResource AccentSubtleBrush}"
-                                        Foreground="{DynamicResource PrimaryTextBrush}"
-                                        CornerRadius="9"/>
+                                    Content="»"
+                                    Click="NextYear_Click"
+                                    Padding="7"
+                                    BorderThickness="0"
+                                    Background="{DynamicResource AccentSubtleBrush}"
+                                    Foreground="{DynamicResource PrimaryTextBrush}"
+                                    CornerRadius="9" />
 
                             </Grid>
 
                             <!-- WEEKDAYS -->
 
                             <UniformGrid Rows="1"
-                                         Columns="7">
+                                Columns="7">
 
                                 <TextBlock Classes="calendar-weekday"
-                                           Text="Mon"/>
+                                    Text="Mon" />
 
                                 <TextBlock Classes="calendar-weekday"
-                                           Text="Tue"/>
+                                    Text="Tue" />
 
                                 <TextBlock Classes="calendar-weekday"
-                                           Text="Wed"/>
+                                    Text="Wed" />
 
                                 <TextBlock Classes="calendar-weekday"
-                                           Text="Thu"/>
+                                    Text="Thu" />
 
                                 <TextBlock Classes="calendar-weekday"
-                                           Text="Fri"/>
+                                    Text="Fri" />
 
                                 <TextBlock Classes="calendar-weekday"
-                                           Text="Sat"/>
+                                    Text="Sat" />
 
                                 <TextBlock Classes="calendar-weekday"
-                                           Text="Sun"/>
+                                    Text="Sun" />
 
                             </UniformGrid>
 
@@ -804,8 +808,8 @@
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>
                                         <UniformGrid Columns="7"
-                                                     ColumnSpacing="5"
-                                                     RowSpacing="6"/>
+                                            ColumnSpacing="5"
+                                            RowSpacing="6" />
                                     </ItemsPanelTemplate>
                                 </ItemsControl.ItemsPanel>
 
@@ -814,12 +818,12 @@
                                     <DataTemplate x:DataType="models:ScheduleCalendarDay">
 
                                         <Button Classes="enjoy-calendar-day"
-                                                Classes.today="{Binding IsToday}"
-                                                Classes.selected="{Binding IsSelected}"
-                                                Content="{Binding DayNumber}"
-                                                IsVisible="{Binding !IsPlaceholder}"
-                                                Click="CalendarDay_Click"
-                                                HorizontalAlignment="Stretch"/>
+                                            Classes.today="{Binding IsToday}"
+                                            Classes.selected="{Binding IsSelected}"
+                                            Content="{Binding DayNumber}"
+                                            IsVisible="{Binding !IsPlaceholder}"
+                                            Click="CalendarDay_Click"
+                                            HorizontalAlignment="Stretch" />
 
                                     </DataTemplate>
 
@@ -840,58 +844,59 @@
         <!-- DELETE CONFIRMATION OVERLAY -->
 
         <Grid x:Name="DeleteConfirmationOverlay"
-              IsVisible="False"
-              Background="#88000000"
-              HorizontalAlignment="Stretch"
-              VerticalAlignment="Stretch">
+            IsVisible="False"
+            Background="#88000000"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch">
 
             <Border Width="320"
-                    MaxWidth="360"
-                    Padding="24"
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Center"
-                    Background="{DynamicResource TaskCardBackgroundBrush}"
-                    BorderBrush="{DynamicResource SoftSandBrush}"
-                    BorderThickness="1"
-                    CornerRadius="24">
+                MaxWidth="360"
+                Padding="24"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Background="{DynamicResource TaskCardBackgroundBrush}"
+                BorderBrush="{DynamicResource SoftSandBrush}"
+                BorderThickness="1"
+                CornerRadius="24">
 
                 <StackPanel Spacing="16">
 
                     <TextBlock Text="Delete task?"
-                               FontSize="23"
-                               FontWeight="SemiBold"
-                               Foreground="{DynamicResource TextPrimaryBrush}"
-                               HorizontalAlignment="Center"/>
+                        FontSize="23"
+                        FontWeight="SemiBold"
+                        Foreground="{DynamicResource TextPrimaryBrush}"
+                        HorizontalAlignment="Center" />
 
-                    <TextBlock Text="Are you sure you want to delete this task? This action cannot be undone."
-                               FontSize="14"
-                               TextWrapping="Wrap"
-                               TextAlignment="Center"
-                               Foreground="{DynamicResource TextSecondaryBrush}"/>
+                    <TextBlock
+                        Text="Are you sure you want to delete this task? This action cannot be undone."
+                        FontSize="14"
+                        TextWrapping="Wrap"
+                        TextAlignment="Center"
+                        Foreground="{DynamicResource TextSecondaryBrush}" />
 
                     <Grid ColumnDefinitions="*,*"
-                          ColumnSpacing="12"
-                          Margin="0,8,0,0">
+                        ColumnSpacing="12"
+                        Margin="0,8,0,0">
 
                         <Button Grid.Column="0"
-                                Content="Cancel"
-                                HorizontalContentAlignment="Center"
-                                Click="CancelDelete_Click"
-                                HorizontalAlignment="Stretch"
-                                Padding="14,12"
-                                CornerRadius="14"
-                                Background="{DynamicResource SoftSandBrush}"
-                                Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            Content="Cancel"
+                            HorizontalContentAlignment="Center"
+                            Click="CancelDelete_Click"
+                            HorizontalAlignment="Stretch"
+                            Padding="14,12"
+                            CornerRadius="14"
+                            Background="{DynamicResource SoftSandBrush}"
+                            Foreground="{DynamicResource TextPrimaryBrush}" />
 
                         <Button Grid.Column="1"
-                                Content="Delete"
-                                HorizontalContentAlignment="Center"
-                                Click="ConfirmDelete_Click"
-                                HorizontalAlignment="Stretch"
-                                Padding="14,12"
-                                CornerRadius="14"
-                                Background="{DynamicResource BurgundyBrush}"
-                                Foreground="{DynamicResource CreamBrush}"/>
+                            Content="Delete"
+                            HorizontalContentAlignment="Center"
+                            Click="ConfirmDelete_Click"
+                            HorizontalAlignment="Stretch"
+                            Padding="14,12"
+                            CornerRadius="14"
+                            Background="{DynamicResource BurgundyBrush}"
+                            Foreground="{DynamicResource CreamBrush}" />
 
                     </Grid>
 

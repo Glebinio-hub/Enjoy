@@ -209,7 +209,7 @@ namespace EnjoyApp.Views
         {
             if (DataContext is not ScheduleViewModel vm)
             {
-                return; 
+                return;
             }
 
             vm.SelectCalendarDate(DateTime.Today);
@@ -302,10 +302,11 @@ namespace EnjoyApp.Views
                     FontSize = 11
                 });
 
+
                 var button = new Button
                 {
                     Content = content,
-                    Width = width - 70,
+                    Width = width - 58,
                     Height = Math.Max(38, duration - 4),
                     HorizontalContentAlignment =
                         Avalonia.Layout.HorizontalAlignment.Stretch,
@@ -313,6 +314,7 @@ namespace EnjoyApp.Views
                         Avalonia.Layout.VerticalAlignment.Top,
                     ClipToBounds = true
                 };
+
                 ToolTip.SetTip(button, $"{task.Name}\n{task.TimeRangeText}");
 
                 button.Classes.Add("timeline-task");
@@ -320,13 +322,16 @@ namespace EnjoyApp.Views
                 button.Click += (_, _) =>
                     EditTaskRequested?.Invoke(this, task);
 
-                Canvas.SetLeft(button, 58);
-                Canvas.SetTop(button, top);
+                Canvas.SetLeft(button, 54);
+                Canvas.SetTop(button, top + 8);
 
                 TimelineCanvas.Children.Add(button);
+
             }
 
         }
+
+
 
     }
 }
