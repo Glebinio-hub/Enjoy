@@ -1,3 +1,4 @@
+
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <RootNamespace>EnjoyApp</RootNamespace>
@@ -5,6 +6,9 @@
     <TargetFramework>net10.0-ios</TargetFramework>
     <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
     <Nullable>enable</Nullable>
+
+    <ApplicationId>com.mowa.enjoy2026</ApplicationId>
+    <ApplicationTitle>Enjoy</ApplicationTitle>
   </PropertyGroup>
 
   <ItemGroup>

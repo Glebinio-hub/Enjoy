@@ -1,4 +1,6 @@
-﻿using Avalonia;
+﻿
+using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using EnjoyApp.ViewModels;
@@ -11,9 +13,33 @@ public partial class App : Application
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
+
 #if DEBUG
         this.AttachDeveloperTools();
 #endif
+    }
+
+    private static Control CreateMobileRoot()
+    {
+        var mainView = new MainView
+        {
+            DataContext = new MainViewModel()
+        };
+
+        // Border рисует фон по всей площади,
+        // включая область Safe Area Padding.
+        var root = new Border
+        {
+            Child = mainView
+        };
+
+        // Используем настоящий цвет темы Enjoy.
+        // При смене темы ресурс обновится автоматически.
+        root.Bind(
+            Border.BackgroundProperty,
+            root.GetResourceObservable("PageBackgroundBrush"));
+
+        return root;
     }
 
     public override void OnFrameworkInitializationCompleted()
@@ -25,16 +51,13 @@ public partial class App : Application
                 DataContext = new MainViewModel()
             };
         }
-        else if (ApplicationLifetime is IActivityApplicationLifetime singleViewFactoryApplicationLifetime)
+        else if (ApplicationLifetime is IActivityApplicationLifetime activity)
         {
-            singleViewFactoryApplicationLifetime.MainViewFactory = () => new MainView { DataContext = new MainViewModel() };
+            activity.MainViewFactory = CreateMobileRoot;
         }
-        else if (ApplicationLifetime is ISingleViewApplicationLifetime singleViewPlatform)
+        else if (ApplicationLifetime is ISingleViewApplicationLifetime singleView)
         {
-            singleViewPlatform.MainView = new MainView
-            {
-                DataContext = new MainViewModel()
-            };
+            singleView.MainView = CreateMobileRoot();
         }
 
         base.OnFrameworkInitializationCompleted();

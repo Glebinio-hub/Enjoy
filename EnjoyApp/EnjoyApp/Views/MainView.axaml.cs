@@ -23,6 +23,7 @@ public partial class MainView : UserControl
     private readonly HabitStorage habitStorage;
     private EditTaskViewModel? activeEditTimePickerVm;
     private bool habitsInitialized;
+
     public MainView()
     {
         InitializeComponent();
@@ -31,7 +32,6 @@ public partial class MainView : UserControl
         taskStorage = new TaskStorage();
         taskService = new TaskService(taskStorage);
         habitService = new HabitService(habitStorage);
-
 
         if (CreateTaskView.DataContext is CreateTaskViewModel vm)
         {
@@ -66,7 +66,6 @@ public partial class MainView : UserControl
         scheduleView.AddTaskRequested += OnScheduleAddTaskRequested;
         scheduleView.EditTaskRequested += OnEditRequested;
 
-
         ContentGrid.Children.Add(todayView);
         ContentGrid.Children.Add(scheduleView);
         ContentGrid.Children.Add(meView);
@@ -87,7 +86,6 @@ public partial class MainView : UserControl
         {
             subTaskVm.PropertyChanged += SubTaskTimePickerPropertyChanged;
         }
-
 
         TimePicker.CancelRequested += (_, _) => CancelActiveTimePicker();
         TimePicker.DoneRequested += (_, _) => ConfirmActiveTimePicker();
@@ -153,7 +151,6 @@ public partial class MainView : UserControl
         CreateTaskOverlay.IsVisible = true;
     }
 
-
     private void CancelActiveTimePicker()
     {
         switch (TimePicker.DataContext)
@@ -183,6 +180,7 @@ public partial class MainView : UserControl
             case EditTaskViewModel editVm:
                 editVm.ConfirmTimePicker();
                 break;
+
             case CreateSubTaskViewModel subTaskVm:
                 subTaskVm.ConfirmTimePicker();
                 break;
@@ -386,12 +384,11 @@ public partial class MainView : UserControl
                 meView.IsVisible = true;
                 MeTabButton.Classes.Set("active", true);
                 break;
+
             default:
                 todayView.IsVisible = true;
                 TodayTabButton.Classes.Set("active", true);
                 break;
-
-
         }
     }
 
@@ -409,7 +406,9 @@ public partial class MainView : UserControl
         OnNavigationRequested(this, "Plan");
     }
 
-    private void MeNavigationClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    private void MeNavigationClick(
+        object? sender,
+        Avalonia.Interactivity.RoutedEventArgs e)
     {
         OnNavigationRequested(this, "Me");
     }
@@ -426,10 +425,12 @@ public partial class MainView : UserControl
         MeTabButton.Width = buttonWidth;
     }
 
+
     private async void MainView_Loaded(
-    object? sender,
-    RoutedEventArgs e)
+        object? sender,
+        RoutedEventArgs e)
     {
+
         if (habitsInitialized)
             return;
 
@@ -438,7 +439,6 @@ public partial class MainView : UserControl
         try
         {
             await habitService.LoadAsync();
-
             meView.IsEnabled = true;
         }
         catch (Exception ex)
@@ -448,9 +448,10 @@ public partial class MainView : UserControl
         }
     }
 
+
     private void SubTaskTimePickerPropertyChanged(
-    object? sender,
-    PropertyChangedEventArgs e)
+        object? sender,
+        PropertyChangedEventArgs e)
     {
         if (e.PropertyName != nameof(CreateSubTaskViewModel.IsTimePickerOpen))
             return;
