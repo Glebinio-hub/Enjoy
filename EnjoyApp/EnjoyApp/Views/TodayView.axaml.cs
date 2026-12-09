@@ -14,6 +14,7 @@ namespace EnjoyApp.Views
     public partial class TodayView : UserControl
     {
         private bool _isAnimating;
+
         public event EventHandler? AddTaskRequested;
         public event EventHandler<TaskItem>? TaskCompleted;
         public event EventHandler<TaskItem>? ShowDetailsRequested;

@@ -24,13 +24,19 @@ namespace EnjoyApp.ViewModels
         private readonly TaskService taskService;
         public string UserName { get; } = "Gleb";
         private TaskItem? displayedTask;
-        public string Greeting { get; } = "Good morning,";
+        public string Greeting => DateTime.Now.Hour switch
+        {
+            >= 5 and < 12 => "Good morning,",
+            >= 12 and < 18 => "Good afternoon,",
+            >= 18 and < 23 => "Good evening,",
+            _ => "Good night,"
+        };
 
         public TimeOnly WakeUpTime { get; } = new TimeOnly(8, 0);
         public TimeOnly BedTime { get; } = new TimeOnly(0, 0);
 
         public bool HasCurrentTask => CurrentTask != null;
-
+        public bool HasNoNextTask => !HasNextTask;
         static DateTime date = DateTime.Now;
 
         public string Date { get; } = date.ToString("dddd, d MMMM", new CultureInfo("en-US"));
@@ -38,6 +44,43 @@ namespace EnjoyApp.ViewModels
         public int TotalHabitsCount => habitService.Habits.Count;
         private readonly HabitService habitService;
 
+        public TaskItem? NextTask
+        {
+            get
+            {
+                var now = DateTime.Now;
+                var today = DateOnly.FromDateTime(now);
+                var currentTime = TimeOnly.FromDateTime(now);
+
+                return Tasks
+                    .Where(task =>
+                        task.Date == today &&
+                        !task.IsCompleted &&
+                        task.StartTime.HasValue &&
+                        task.StartTime.Value > currentTime)
+                    .OrderBy(task => task.StartTime)
+                    .FirstOrDefault();
+            }
+        }
+
+        public bool HasNextTask => NextTask != null;
+
+        public string NextTaskCountdown
+        {
+            get
+            {
+                if (NextTask?.StartTime is not TimeOnly start)
+                    return string.Empty;
+
+                var remaining = start.ToTimeSpan()
+                    - DateTime.Now.TimeOfDay;
+
+                if (remaining.TotalHours >= 1)
+                    return $"In {(int)remaining.TotalHours}h {remaining.Minutes}m";
+
+                return $"In {Math.Max(1, (int)Math.Ceiling(remaining.TotalMinutes))} min";
+            }
+        }
         public TaskItem? DisplayedTask
         {
             get => displayedTask;
@@ -193,30 +236,19 @@ namespace EnjoyApp.ViewModels
 
             timer = new DispatcherTimer
             {
-                Interval = TimeSpan.FromMinutes(1)
+                Interval = TimeSpan.FromSeconds(1)
             };
 
             timer.Tick += (_, _) =>
             {
-                PropertyChanged?.Invoke(
-                    this,
-                    new PropertyChangedEventArgs(nameof(DayProgress))
-                    );
-                PropertyChanged?.Invoke(
-                    this,
-                    new PropertyChangedEventArgs(nameof(CurrentTask))
-                    );
-                PropertyChanged?.Invoke(
-                    this,
-                    new PropertyChangedEventArgs(nameof(HasCurrentTask))
-                    );
-                PropertyChanged?.Invoke(
-                    this,
-                    new PropertyChangedEventArgs(nameof(CompletedHabitsCount)));
+                RefreshTasks();
+
+                OnPropertyChanged(nameof(DayProgress));
+                OnPropertyChanged(nameof(Greeting));
+                OnPropertyChanged(nameof(CompletedHabitsCount));
             };
+
             timer.Start();
-
-
         }
 
         private void OnHabitCompletionChanged(object? sender, EventArgs e)
@@ -230,9 +262,9 @@ namespace EnjoyApp.ViewModels
                 new PropertyChangedEventArgs(nameof(TotalHabitsCount)));
         }
 
-            private void OnHabitsCollectionChanged(
-    object? sender,
-    NotifyCollectionChangedEventArgs e)
+        private void OnHabitsCollectionChanged(
+object? sender,
+NotifyCollectionChangedEventArgs e)
         {
             PropertyChanged?.Invoke(
                 this,
@@ -322,37 +354,25 @@ namespace EnjoyApp.ViewModels
 
         public void RefreshTasks()
         {
+            OnPropertyChanged(nameof(NextTask));
+            OnPropertyChanged(nameof(HasNextTask));
+            OnPropertyChanged(nameof(HasNoNextTask));
+            OnPropertyChanged(nameof(NextTaskCountdown));
 
-            PropertyChanged?.Invoke(
-                this,
-                new PropertyChangedEventArgs(nameof(CurrentTask))
-                );
-            PropertyChanged?.Invoke(
-                this,
-                new PropertyChangedEventArgs(nameof(HasCurrentTask))
-                );
-            PropertyChanged?.Invoke(
-               this,
-               new PropertyChangedEventArgs(nameof(CompletedTasksText))
-               );
-            PropertyChanged?.Invoke(
-                this,
-                 new PropertyChangedEventArgs(nameof(TasksProgress))
-                );
+            OnPropertyChanged(nameof(CurrentTask));
+            OnPropertyChanged(nameof(HasCurrentTask));
 
-            PropertyChanged?.Invoke(
-                this,
-                new PropertyChangedEventArgs(nameof(RemainingTasksText))
-            );
+            OnPropertyChanged(nameof(CompletedTasksText));
+            OnPropertyChanged(nameof(TasksProgress));
+            OnPropertyChanged(nameof(RemainingTasksText));
         }
+
+
         private void OnTaskPropertyChanged(
     object? sender,
     PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == nameof(TaskItem.IsCompleted))
-            {
-                RefreshTasks();
-            }
+            RefreshTasks();
         }
 
         private void OnTasksCollectionChanged(
@@ -383,6 +403,12 @@ namespace EnjoyApp.ViewModels
             DisplayedTask = CurrentTask;
         }
 
+        private void OnPropertyChanged(string propertyName)
+        {
+            PropertyChanged?.Invoke(
+                this,
+                new PropertyChangedEventArgs(propertyName));
+        }
         public event PropertyChangedEventHandler? PropertyChanged;
 
     }

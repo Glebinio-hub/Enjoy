@@ -10,6 +10,7 @@ using System;
 using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Linq;
+using Avalonia.Threading;
 
 namespace EnjoyApp.Views
 {
@@ -18,6 +19,12 @@ namespace EnjoyApp.Views
         public event EventHandler<DateOnly>? AddTaskRequested;
         public event EventHandler<TaskItem>? EditTaskRequested;
         private TaskItem? _taskPendingDeletion;
+
+        private readonly DispatcherTimer _timelineTimer = new()
+        {
+            Interval = TimeSpan.FromSeconds(30)
+        };
+
         public ScheduleView(TaskService taskService)
         {
             InitializeComponent();
@@ -27,6 +34,21 @@ namespace EnjoyApp.Views
             DataContext = vm;
 
             vm.PropertyChanged += OnViewModelPropertyChanged;
+            vm.TimelineChanged += (_, _) => RenderTimeline();
+
+
+            _timelineTimer.Tick += (_, _) =>
+            {
+                if (IsVisible &&
+                    DataContext is ScheduleViewModel currentVm &&
+                    currentVm.SelectedDate?.Date == DateTime.Today)
+                {
+                    RenderTimeline();
+                }
+            };
+
+            Loaded += (_, _) => _timelineTimer.Start();
+            Unloaded += (_, _) => _timelineTimer.Stop();
 
         }
 
@@ -235,11 +257,18 @@ namespace EnjoyApp.Views
             if (DataContext is not ScheduleViewModel vm)
                 return;
 
+
+            DateTime now = DateTime.Now;
+
+            bool isToday =
+                vm.SelectedDate?.Date == now.Date;
+
+
             TimelineCanvas.Children.Clear();
 
             double width = Math.Max(230, TimelineCanvas.Bounds.Width);
 
-            // Часовая шкала: 60 пикселей = 1 час
+
             for (int hour = 0; hour < 24; hour++)
             {
                 double y = hour * 60;
@@ -319,6 +348,18 @@ namespace EnjoyApp.Views
 
                 button.Classes.Add("timeline-task");
 
+
+                if (isToday &&
+                    !task.IsCompleted &&
+                    TimeIntervalHelper.IsActiveAt(
+                        start.ToTimeSpan(),
+                        end.ToTimeSpan(),
+                        now.TimeOfDay))
+                {
+                    button.Classes.Add("active");
+                }
+
+
                 button.Click += (_, _) =>
                     EditTaskRequested?.Invoke(this, task);
 
@@ -327,6 +368,41 @@ namespace EnjoyApp.Views
 
                 TimelineCanvas.Children.Add(button);
 
+            }
+            if (isToday)
+            {
+                double currentY = vm.GetTimeOffset(
+                    TimeOnly.FromDateTime(now)) + 8;
+
+                var currentTimeLine = new Border
+                {
+                    Width = width - 4,
+                    Height = 2,
+                    CornerRadius = new Avalonia.CornerRadius(1),
+                    IsHitTestVisible = false
+                };
+
+                currentTimeLine.Classes.Add("current-time-line");
+
+                Canvas.SetLeft(currentTimeLine, 0);
+                Canvas.SetTop(currentTimeLine, currentY);
+
+                TimelineCanvas.Children.Add(currentTimeLine);
+
+                var timeLabel = new TextBlock
+                {
+                    Text = now.ToString("HH:mm"),
+                    FontSize = 11,
+                    FontWeight = FontWeight.SemiBold,
+                    IsHitTestVisible = false
+                };
+
+                timeLabel.Classes.Add("current-time-label");
+
+                Canvas.SetLeft(timeLabel, 0);
+                Canvas.SetTop(timeLabel, currentY - 9);
+
+                TimelineCanvas.Children.Add(timeLabel);
             }
 
         }

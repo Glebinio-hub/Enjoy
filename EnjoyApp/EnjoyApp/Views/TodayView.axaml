@@ -1,262 +1,263 @@
 <UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:vm="using:EnjoyApp.ViewModels"
-             xmlns:controls="using:EnjoyApp.Controls"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             mc:Ignorable="d"
-             d:DesignWidth="393"
-             d:DesignHeight="852"
-             x:DataType="vm:TodayViewModel"
-             x:Class="EnjoyApp.Views.TodayView">
+    xmlns:vm="using:EnjoyApp.ViewModels"
+    xmlns:controls="using:EnjoyApp.Controls"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    d:DesignWidth="393"
+    d:DesignHeight="852"
+    x:DataType="vm:TodayViewModel"
+    x:Class="EnjoyApp.Views.TodayView">
 
     <Grid Background="{DynamicResource CreamBrush}"
-          RowDefinitions="Auto,*">
+        RowDefinitions="Auto,*">
 
         <!-- Header -->
         <!-- Header -->
         <Grid Grid.Row="0"
-              Margin="20,12,20,0"
-              ColumnDefinitions="*,Auto">
+            Margin="20,12,20,0"
+            ColumnDefinitions="*,Auto">
 
             <StackPanel Grid.Column="0"
-                        Spacing="2">
+                Spacing="2">
 
                 <TextBlock Text="{Binding Greeting}"
-                           FontFamily="{DynamicResource BodyFont}"
-                           FontSize="15"
-                           FontWeight="Medium"
-                           Foreground="{DynamicResource TextSecondaryBrush}"/>
+                    FontFamily="{DynamicResource BodyFont}"
+                    FontSize="15"
+                    FontWeight="Medium"
+                    Foreground="{DynamicResource TextSecondaryBrush}" />
 
                 <TextBlock Classes="page-title"
-                           Text="{Binding UserName}"
-                           FontStyle="Italic"
-                           Foreground="{DynamicResource BurgundyBrush}"/>
+                    Text="{Binding UserName}"
+                    FontStyle="Italic"
+                    Foreground="{DynamicResource BurgundyBrush}" />
 
                 <TextBlock Text="{Binding Date}"
-                           FontFamily="{DynamicResource BodyFont}"
-                           FontSize="13"
-                           Foreground="{DynamicResource TextSecondaryBrush}"
-                           Margin="1,1,0,0"/>
+                    FontFamily="{DynamicResource BodyFont}"
+                    FontSize="13"
+                    Foreground="{DynamicResource TextSecondaryBrush}"
+                    Margin="1,1,0,0" />
 
             </StackPanel>
 
             <!-- Quick access to habits -->
             <Button Grid.Column="1"
-                    Width="42"
-                    Height="42"
-                    Padding="0"
-                    VerticalAlignment="Center"
-                    Background="{DynamicResource TaskCardBackgroundBrush}"
-                    BorderBrush="{DynamicResource SoftSandBrush}"
-                    BorderThickness="1"
-                    CornerRadius="14"
-                    Click="HabitsButton_Click"
-                    Tag="Me"
-                    ToolTip.Tip="My habits">
+                Width="42"
+                Height="42"
+                Padding="0"
+                VerticalAlignment="Center"
+                Background="{DynamicResource TaskCardBackgroundBrush}"
+                BorderBrush="{DynamicResource SoftSandBrush}"
+                BorderThickness="1"
+                CornerRadius="14"
+                Click="HabitsButton_Click"
+                Tag="Me"
+                ToolTip.Tip="My habits">
 
                 <TextBlock Text="♡"
-                           FontSize="25"
-                           Foreground="{DynamicResource BurgundyBrush}"
-                           HorizontalAlignment="Center"
-                           VerticalAlignment="Center"/>
+                    FontSize="25"
+                    Foreground="{DynamicResource BurgundyBrush}"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center" />
 
             </Button>
         </Grid>
 
         <!-- Main content: scales only when the available space is limited -->
         <Viewbox Grid.Row="1"
-                 Margin="12,8,12,8"
-                 Stretch="Uniform"
-                 StretchDirection="Both"
-                 HorizontalAlignment="Center"
-                 VerticalAlignment="Center">
+            Margin="12,8,12,8"
+            Stretch="Uniform"
+            StretchDirection="Both"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center">
 
             <StackPanel Width="369"
-                        Spacing="12">
+                Spacing="12">
 
                 <!-- Day progress -->
                 <Grid Width="190"
-                      Height="190"
-                      HorizontalAlignment="Center">
+                    Height="190"
+                    HorizontalAlignment="Center">
 
                     <controls:ThemedProgressRing
                         Width="190"
                         Height="190"
                         Progress="{Binding DayProgress}"
                         TrackBrush="{DynamicResource ProgressTrackBrush}"
-                        AccentBrush="{DynamicResource ProgressAccentBrush}"/>
+                        AccentBrush="{DynamicResource ProgressAccentBrush}" />
 
                     <StackPanel HorizontalAlignment="Center"
-                                VerticalAlignment="Center"
-                                Spacing="2">
+                        VerticalAlignment="Center"
+                        Spacing="2">
 
-                        <TextBlock Classes="metric-value" Text="{Binding DayProgress, StringFormat='{}{0}%'}"
-                                   Foreground="{DynamicResource BurgundyBrush}"
-                                   HorizontalAlignment="Center"/>
+                        <TextBlock Classes="metric-value"
+                            Text="{Binding DayProgress, StringFormat='{}{0}%'}"
+                            Foreground="{DynamicResource BurgundyBrush}"
+                            HorizontalAlignment="Center" />
 
                         <TextBlock Classes="micro-label" Text="OF YOUR DAY"
-                                   Foreground="{DynamicResource TextSecondaryBrush}"
-                                   HorizontalAlignment="Center"/>
+                            Foreground="{DynamicResource TextSecondaryBrush}"
+                            HorizontalAlignment="Center" />
                     </StackPanel>
                 </Grid>
 
                 <!-- Tasks progress -->
                 <StackPanel HorizontalAlignment="Center"
-                            Spacing="6">
+                    Spacing="6">
 
                     <TextBlock Text="{Binding CompletedTasksText}"
-                               FontFamily="{DynamicResource BodyFont}"
-                               FontSize="13"
-                               FontWeight="Medium"
-                               Foreground="{DynamicResource TextPrimaryBrush}"
-                               HorizontalAlignment="Center"
-                               TextAlignment="Center"
-                               TextWrapping="Wrap"/>
+                        FontFamily="{DynamicResource BodyFont}"
+                        FontSize="13"
+                        FontWeight="Medium"
+                        Foreground="{DynamicResource TextPrimaryBrush}"
+                        HorizontalAlignment="Center"
+                        TextAlignment="Center"
+                        TextWrapping="Wrap" />
 
                     <Grid Width="220"
-                          Height="7"
-                          ClipToBounds="True">
+                        Height="7"
+                        ClipToBounds="True">
 
                         <Border Background="{DynamicResource SoftSandBrush}"
-                                CornerRadius="4"/>
+                            CornerRadius="4" />
 
                         <Border HorizontalAlignment="Left"
-                                Width="{Binding TasksProgress}"
-                                Background="{DynamicResource BurgundyBrush}"
-                                CornerRadius="4">
+                            Width="{Binding TasksProgress}"
+                            Background="{DynamicResource BurgundyBrush}"
+                            CornerRadius="4">
                             <Border.Transitions>
                                 <Transitions>
                                     <DoubleTransition Property="Width"
-                                                      Duration="0:0:0.35"/>
+                                        Duration="0:0:0.35" />
                                 </Transitions>
                             </Border.Transitions>
                         </Border>
                     </Grid>
 
                     <TextBlock Text="{Binding RemainingTasksText}"
-                               FontFamily="{DynamicResource BodyFont}"
-                               FontSize="11"
-                               Foreground="{DynamicResource TextSecondaryBrush}"
-                               HorizontalAlignment="Center"
-                               TextAlignment="Center"
-                               TextWrapping="Wrap"
-                               MaxWidth="320"/>
+                        FontFamily="{DynamicResource BodyFont}"
+                        FontSize="11"
+                        Foreground="{DynamicResource TextSecondaryBrush}"
+                        HorizontalAlignment="Center"
+                        TextAlignment="Center"
+                        TextWrapping="Wrap"
+                        MaxWidth="320" />
                 </StackPanel>
 
 
                 <!-- Today's habits -->
                 <Border Width="369"
-                        Padding="16,12"
-                        CornerRadius="18"
-                        Background="{DynamicResource TaskCardBackgroundBrush}"
-                        BorderBrush="{DynamicResource SoftSandBrush}"
-                        BorderThickness="1">
+                    Padding="16,12"
+                    CornerRadius="18"
+                    Background="{DynamicResource TaskCardBackgroundBrush}"
+                    BorderBrush="{DynamicResource SoftSandBrush}"
+                    BorderThickness="1">
 
                     <StackPanel Spacing="8">
 
                         <Grid ColumnDefinitions="*,Auto">
 
                             <TextBlock Grid.Column="0"
-                                       Text="Today's habits"
-                                       FontFamily="{DynamicResource BodyFont}"
-                                       FontSize="13"
-                                       FontWeight="SemiBold"
-                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                Text="Today's habits"
+                                FontFamily="{DynamicResource BodyFont}"
+                                FontSize="13"
+                                FontWeight="SemiBold"
+                                Foreground="{DynamicResource TextPrimaryBrush}" />
 
                             <StackPanel Grid.Column="1"
-                                        Orientation="Horizontal"
-                                        Spacing="4">
+                                Orientation="Horizontal"
+                                Spacing="4">
 
                                 <TextBlock Text="{Binding CompletedHabitsCount}"
-                                           FontFamily="{DynamicResource BodyFont}"
-                                           FontSize="13"
-                                           FontWeight="SemiBold"
-                                           Foreground="{DynamicResource BurgundyBrush}"/>
+                                    FontFamily="{DynamicResource BodyFont}"
+                                    FontSize="13"
+                                    FontWeight="SemiBold"
+                                    Foreground="{DynamicResource BurgundyBrush}" />
 
                                 <TextBlock Text="/"
-                                           FontFamily="{DynamicResource BodyFont}"
-                                           FontSize="13"
-                                           Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                    FontFamily="{DynamicResource BodyFont}"
+                                    FontSize="13"
+                                    Foreground="{DynamicResource TextSecondaryBrush}" />
 
                                 <TextBlock Text="{Binding TotalHabitsCount}"
-                                           FontFamily="{DynamicResource BodyFont}"
-                                           FontSize="13"
-                                           Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                    FontFamily="{DynamicResource BodyFont}"
+                                    FontSize="13"
+                                    Foreground="{DynamicResource TextSecondaryBrush}" />
 
                             </StackPanel>
                         </Grid>
 
                         <!-- Habits progress bar -->
                         <ProgressBar Minimum="0"
-                                     Maximum="{Binding TotalHabitsCount}"
-                                     Value="{Binding CompletedHabitsCount}"
-                                     Height="7"
-                                     Foreground="{DynamicResource BurgundyBrush}"
-                                     Background="{DynamicResource SoftSandBrush}"/>
+                            Maximum="{Binding TotalHabitsCount}"
+                            Value="{Binding CompletedHabitsCount}"
+                            Height="7"
+                            Foreground="{DynamicResource BurgundyBrush}"
+                            Background="{DynamicResource SoftSandBrush}" />
 
                     </StackPanel>
                 </Border>
 
                 <!-- Current task / rest card -->
                 <Grid Width="369"
-                      MinHeight="140">
+                    MinHeight="140">
 
                     <Border x:Name="TaskCard"
-                            IsVisible="False"
-                            Opacity="1"
-                            RenderTransform="translate(0, 0)"
-                            Background="{DynamicResource TaskCardBackgroundBrush}"
-                            MinHeight="140"
-                            Padding="18"
-                            CornerRadius="24"
-                            BorderBrush="{DynamicResource SoftSandBrush}"
-                            BorderThickness="1"
-                            Tapped="ShowDetailsView">
+                        IsVisible="False"
+                        Opacity="1"
+                        RenderTransform="translate(0, 0)"
+                        Background="{DynamicResource TaskCardBackgroundBrush}"
+                        MinHeight="140"
+                        Padding="18"
+                        CornerRadius="24"
+                        BorderBrush="{DynamicResource SoftSandBrush}"
+                        BorderThickness="1"
+                        Tapped="ShowDetailsView">
 
                         <Border.Transitions>
                             <Transitions>
                                 <DoubleTransition Property="Opacity"
-                                                  Duration="0:0:0.28"/>
+                                    Duration="0:0:0.28" />
                                 <TransformOperationsTransition
                                     Property="RenderTransform"
-                                    Duration="0:0:0.28"/>
+                                    Duration="0:0:0.28" />
                             </Transitions>
                         </Border.Transitions>
 
                         <Grid ColumnDefinitions="*,Auto"
-                              RowDefinitions="Auto,*,Auto">
+                            RowDefinitions="Auto,*,Auto">
 
                             <StackPanel Grid.Row="0"
-                                        Grid.Column="0"
-                                        Orientation="Horizontal"
-                                        Spacing="8">
+                                Grid.Column="0"
+                                Orientation="Horizontal"
+                                Spacing="8">
 
                                 <Border Background="{DynamicResource DustyRoseBrush}"
-                                        CornerRadius="8"
-                                        Padding="9,4">
+                                    CornerRadius="8"
+                                    Padding="9,4">
                                     <TextBlock Classes="micro-label" Text="NOW"
-                                               Foreground="{DynamicResource BurgundyBrush}"/>
+                                        Foreground="{DynamicResource BurgundyBrush}" />
                                 </Border>
 
                                 <TextBlock Text="{Binding DisplayedTask.TimeRange}"
-                                           FontFamily="{DynamicResource BodyFont}"
-                                           FontSize="12"
-                                           FontWeight="Medium"
-                                           Foreground="{DynamicResource TextSecondaryBrush}"
-                                           VerticalAlignment="Center"/>
+                                    FontFamily="{DynamicResource BodyFont}"
+                                    FontSize="12"
+                                    FontWeight="Medium"
+                                    Foreground="{DynamicResource TextSecondaryBrush}"
+                                    VerticalAlignment="Center" />
                             </StackPanel>
 
                             <TextBlock Grid.Row="1"
-                                       Grid.Column="0"
-                                       Text="{Binding DisplayedTask.Name}"
-                                       FontFamily="{DynamicResource BodyFont}"
-                                       FontSize="20"
-                                       FontWeight="SemiBold"
-                                       Foreground="{DynamicResource TextPrimaryBrush}"
-                                       TextWrapping="Wrap"
-                                       VerticalAlignment="Center"
-                                       Margin="0,10,12,10"/>
+                                Grid.Column="0"
+                                Text="{Binding DisplayedTask.Name}"
+                                FontFamily="{DynamicResource BodyFont}"
+                                FontSize="20"
+                                FontWeight="SemiBold"
+                                Foreground="{DynamicResource TextPrimaryBrush}"
+                                TextWrapping="Wrap"
+                                VerticalAlignment="Center"
+                                Margin="0,10,12,10" />
 
                             <controls:EnjoyCheckBox
                                 Grid.Row="1"
@@ -264,167 +265,250 @@
                                 IsChecked="{Binding DisplayedTask.IsCompleted, Mode=OneWay}"
                                 IsCheckedChanged="IsTaskCompleted"
                                 VerticalAlignment="Center"
-                                HorizontalAlignment="Center"/>
+                                HorizontalAlignment="Center" />
 
                             <StackPanel Grid.Row="2"
-                                        Grid.Column="0"
-                                        Orientation="Horizontal"
-                                        Spacing="6">
+                                Grid.Column="0"
+                                Orientation="Horizontal"
+                                Spacing="6">
 
                                 <Border Width="4"
-                                        Height="16"
-                                        CornerRadius="2"
-                                        Background="{DynamicResource BurgundyBrush}"
-                                        VerticalAlignment="Center"/>
+                                    Height="16"
+                                    CornerRadius="2"
+                                    Background="{DynamicResource BurgundyBrush}"
+                                    VerticalAlignment="Center" />
 
                                 <TextBlock Text="Your current focus"
-                                           FontFamily="{DynamicResource BodyFont}"
-                                           FontSize="12"
-                                           Foreground="{DynamicResource TextSecondaryBrush}"
-                                           VerticalAlignment="Center"/>
+                                    FontFamily="{DynamicResource BodyFont}"
+                                    FontSize="12"
+                                    Foreground="{DynamicResource TextSecondaryBrush}"
+                                    VerticalAlignment="Center" />
                             </StackPanel>
                         </Grid>
                     </Border>
 
                     <Border x:Name="RelaxCard"
-                            IsVisible="True"
-                            Opacity="1"
-                            RenderTransform="translate(0, 0)"
-                            Background="{DynamicResource TaskCardBackgroundBrush}"
-                            MinHeight="140"
-                            Padding="18"
-                            CornerRadius="24"
-                            BorderBrush="{DynamicResource SoftSandBrush}"
-                            BorderThickness="1">
+                        IsVisible="True"
+                        Opacity="1"
+                        RenderTransform="translate(0, 0)"
+                        Background="{DynamicResource TaskCardBackgroundBrush}"
+                        MinHeight="140"
+                        Padding="18"
+                        CornerRadius="24"
+                        BorderBrush="{DynamicResource SoftSandBrush}"
+                        BorderThickness="1">
 
                         <Border.Transitions>
                             <Transitions>
                                 <DoubleTransition Property="Opacity"
-                                                  Duration="0:0:0.28"/>
+                                    Duration="0:0:0.28" />
                                 <TransformOperationsTransition
                                     Property="RenderTransform"
-                                    Duration="0:0:0.28"/>
+                                    Duration="0:0:0.28" />
                             </Transitions>
                         </Border.Transitions>
 
-                        <Grid ColumnDefinitions="*,Auto"
-                              RowDefinitions="Auto,*,Auto">
+                        <StackPanel Spacing="12">
 
-                            <Border Grid.Row="0"
-                                    Grid.Column="0"
-                                    Background="{DynamicResource DustyRoseBrush}"
+                            <!-- HEADER -->
+
+                            <Grid ColumnDefinitions="*,Auto">
+
+                                <Border Background="{DynamicResource DustyRoseBrush}"
                                     CornerRadius="8"
                                     Padding="9,4"
                                     HorizontalAlignment="Left">
-                                <TextBlock Classes="micro-label" Text="YOUR TIME"
-                                           Foreground="{DynamicResource BurgundyBrush}"/>
-                            </Border>
 
-                            <StackPanel Grid.Row="1"
-                                        Grid.Column="0"
-                                        Spacing="4"
-                                        VerticalAlignment="Center"
-                                        Margin="0,10,8,10">
+                                    <TextBlock Classes="micro-label"
+                                        Text="YOUR TIME"
+                                        Foreground="{DynamicResource BurgundyBrush}" />
 
-                                <TextBlock Classes="section-title" Text="Время выдохнуть"
-                                           Foreground="{DynamicResource BurgundyBrush}"
-                                           TextWrapping="Wrap"/>
+                                </Border>
 
-                                <TextBlock Text="Сейчас можно никуда не спешить."
-                                           FontFamily="{DynamicResource BodyFont}"
-                                           FontSize="13"
-                                           Foreground="{DynamicResource TextSecondaryBrush}"
-                                           TextWrapping="Wrap"/>
-                            </StackPanel>
+                                <TextBlock Grid.Column="1"
+                                    Text="{Binding NextTaskCountdown}"
+                                    IsVisible="{Binding HasNextTask}"
+                                    FontSize="12"
+                                    FontWeight="Medium"
+                                    Foreground="{DynamicResource TextSecondaryBrush}"
+                                    VerticalAlignment="Center" />
 
-                            <Border Grid.Row="1"
-                                    Grid.Column="1"
+                            </Grid>
+
+                            <!-- REST MESSAGE -->
+
+                            <Grid ColumnDefinitions="*,Auto"
+                                ColumnSpacing="12">
+
+                                <StackPanel Spacing="4"
+                                    VerticalAlignment="Center">
+
+                                    <TextBlock Classes="section-title"
+                                        Text="Время выдохнуть"
+                                        Foreground="{DynamicResource BurgundyBrush}"
+                                        TextWrapping="Wrap" />
+
+                                    <TextBlock Text="Сейчас можно никуда не спешить."
+                                        FontFamily="{DynamicResource BodyFont}"
+                                        FontSize="13"
+                                        Foreground="{DynamicResource TextSecondaryBrush}"
+                                        TextWrapping="Wrap" />
+
+                                </StackPanel>
+
+                                <Border Grid.Column="1"
                                     Width="38"
                                     Height="38"
                                     CornerRadius="19"
                                     Background="{DynamicResource DustyRoseBrush}"
-                                    VerticalAlignment="Center"
-                                    HorizontalAlignment="Center">
+                                    VerticalAlignment="Center">
 
-                                <TextBlock Text="✳"
-                                           FontSize="22"
-                                           Foreground="{DynamicResource BurgundyBrush}"
-                                           HorizontalAlignment="Center"
-                                           VerticalAlignment="Center"/>
-                            </Border>
+                                    <TextBlock Text="✳"
+                                        FontSize="22"
+                                        Foreground="{DynamicResource BurgundyBrush}"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center" />
 
-                            <Grid Grid.Row="2"
-                                  Grid.Column="0"
-                                  ColumnDefinitions="*,Auto">
+                                </Border>
 
-                                <StackPanel Grid.Column="0"
-                                            Orientation="Horizontal"
-                                            Spacing="6"
-                                            VerticalAlignment="Center">
+                            </Grid>
+
+                            <!-- NEXT TASK -->
+
+                            <StackPanel IsVisible="{Binding HasNextTask}"
+                                Spacing="10">
+
+                                <Border Height="1"
+                                    Background="{DynamicResource SoftSandBrush}" />
+
+                                <Grid ColumnDefinitions="Auto,*,Auto"
+                                    ColumnSpacing="10">
+
+                                    <Border Width="38"
+                                        Height="38"
+                                        CornerRadius="12"
+                                        Background="{DynamicResource DustyRoseBrush}"
+                                        VerticalAlignment="Center">
+
+                                        <PathIcon Width="19"
+                                            Height="19"
+                                            Foreground="{DynamicResource BurgundyBrush}"
+                                            Data="M12,2 A10,10 0 1 0 12,22 A10,10 0 1 0 12,2 M12,6 L12,12 L16,14" />
+
+                                    </Border>
+
+                                    <StackPanel Grid.Column="1"
+                                        Spacing="3"
+                                        VerticalAlignment="Center">
+
+                                        <TextBlock Text="UP NEXT"
+                                            FontSize="10"
+                                            FontWeight="SemiBold"
+                                            Foreground="{DynamicResource TextSecondaryBrush}" />
+
+                                        <TextBlock Text="{Binding NextTask.Name}"
+                                            FontSize="15"
+                                            FontWeight="SemiBold"
+                                            Foreground="{DynamicResource TextPrimaryBrush}"
+                                            TextTrimming="CharacterEllipsis" />
+
+                                        <TextBlock Text="{Binding NextTask.TimeRangeText}"
+                                            FontSize="11"
+                                            Foreground="{DynamicResource TextSecondaryBrush}" />
+
+                                    </StackPanel>
+
+                                    <Border Grid.Column="2"
+                                        Background="{DynamicResource DustyRoseBrush}"
+                                        CornerRadius="10"
+                                        Padding="9,7"
+                                        VerticalAlignment="Center">
+
+                                        <TextBlock Text="{Binding NextTaskCountdown}"
+                                            FontSize="11"
+                                            FontWeight="SemiBold"
+                                            Foreground="{DynamicResource BurgundyBrush}" />
+
+                                    </Border>
+
+                                </Grid>
+
+                            </StackPanel>
+
+                            <!-- NO UPCOMING TASKS -->
+
+                            <Grid ColumnDefinitions="*,Auto"
+                                IsVisible="{Binding HasNoNextTask}">
+
+                                <StackPanel Orientation="Horizontal"
+                                    Spacing="6"
+                                    VerticalAlignment="Center">
 
                                     <Border Width="4"
-                                            Height="16"
-                                            CornerRadius="2"
-                                            Background="{DynamicResource BurgundyBrush}"
-                                            VerticalAlignment="Center"/>
+                                        Height="16"
+                                        CornerRadius="2"
+                                        Background="{DynamicResource BurgundyBrush}" />
 
                                     <TextBlock Text="Take your time"
-                                               FontFamily="{DynamicResource BodyFont}"
-                                               FontSize="12"
-                                               Foreground="{DynamicResource TextSecondaryBrush}"
-                                               VerticalAlignment="Center"/>
+                                        FontSize="12"
+                                        Foreground="{DynamicResource TextSecondaryBrush}"
+                                        VerticalAlignment="Center" />
+
                                 </StackPanel>
 
                                 <Button Grid.Column="1"
-                                        Content="Plan something"
-                                        Padding="10,7"
-                                        CornerRadius="12"
-                                        Background="{DynamicResource BurgundyBrush}"
-                                        Foreground="{DynamicResource CreamBrush}"
-                                        FontFamily="{DynamicResource BodyFont}"
-                                        FontSize="11"
-                                        FontWeight="SemiBold"
-                                        Click="AddTaskButtonClick"/>
+                                    Content="Plan something"
+                                    Padding="10,7"
+                                    CornerRadius="12"
+                                    Background="{DynamicResource BurgundyBrush}"
+                                    Foreground="{DynamicResource CreamBrush}"
+                                    FontFamily="{DynamicResource BodyFont}"
+                                    FontSize="11"
+                                    FontWeight="SemiBold"
+                                    Click="AddTaskButtonClick" />
+
                             </Grid>
-                        </Grid>
+
+                        </StackPanel>
+
                     </Border>
                 </Grid>
 
                 <!-- Quote -->
                 <Border Width="320"
-                        HorizontalAlignment="Center"
-                        Padding="14,10"
-                        CornerRadius="18"
-                        Background="{DynamicResource TaskCardBackgroundBrush}"
-                        BorderBrush="{DynamicResource SoftSandBrush}"
-                        BorderThickness="1">
+                    HorizontalAlignment="Center"
+                    Padding="14,10"
+                    CornerRadius="18"
+                    Background="{DynamicResource TaskCardBackgroundBrush}"
+                    BorderBrush="{DynamicResource SoftSandBrush}"
+                    BorderThickness="1">
 
                     <StackPanel Spacing="4">
 
                         <TextBlock Classes="micro-label" Text="A THOUGHT FOR YOU"
-                                   Foreground="{DynamicResource BurgundyBrush}"
-                                   HorizontalAlignment="Center"/>
+                            Foreground="{DynamicResource BurgundyBrush}"
+                            HorizontalAlignment="Center" />
 
                         <Border Width="24"
-                                Height="1"
-                                Background="{DynamicResource DustyRoseBrush}"
-                                HorizontalAlignment="Center"/>
+                            Height="1"
+                            Background="{DynamicResource DustyRoseBrush}"
+                            HorizontalAlignment="Center" />
 
                         <TextBlock Text="{Binding Quote}"
-                                   FontFamily="{DynamicResource DisplayFont}"
-                                   FontSize="18"
-                                   FontStyle="Italic"
-                                   Foreground="{DynamicResource TextPrimaryBrush}"
-                                   TextWrapping="Wrap"
-                                   TextAlignment="Center"
-                                   HorizontalAlignment="Stretch"/>
+                            FontFamily="{DynamicResource DisplayFont}"
+                            FontSize="18"
+                            FontStyle="Italic"
+                            Foreground="{DynamicResource TextPrimaryBrush}"
+                            TextWrapping="Wrap"
+                            TextAlignment="Center"
+                            HorizontalAlignment="Stretch" />
 
                         <TextBlock Text="— a moment to pause"
-                                   FontFamily="{DynamicResource BodyFont}"
-                                   FontSize="10"
-                                   Foreground="{DynamicResource TextSecondaryBrush}"
-                                   HorizontalAlignment="Center"
-                                   Margin="0,1,0,0"/>
+                            FontFamily="{DynamicResource BodyFont}"
+                            FontSize="10"
+                            Foreground="{DynamicResource TextSecondaryBrush}"
+                            HorizontalAlignment="Center"
+                            Margin="0,1,0,0" />
                     </StackPanel>
                 </Border>
 

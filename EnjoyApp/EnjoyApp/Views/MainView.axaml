@@ -38,7 +38,7 @@
 
             <Border Grid.Row="1"
                 Padding="10,8"
-                Margin="16,0,16,12"
+                Margin="16,0,16,0"
                 HorizontalAlignment="Stretch"
                 Background="{DynamicResource NavBackgroundBrush}"
                 BorderBrush="{DynamicResource NavBorderBrush}"

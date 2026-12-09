@@ -14,6 +14,7 @@ namespace EnjoyApp.ViewModels
     public class ScheduleViewModel : INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler? PropertyChanged;
+        public event EventHandler? TimelineChanged;
         public DateOnly NewTaskDate { get; private set; }
         private readonly TaskService taskService;
 
@@ -402,6 +403,7 @@ namespace EnjoyApp.ViewModels
             {
                 OnPropertyChanged(nameof(CompletedTaskCount));
                 OnPropertyChanged(nameof(CompletedTasksText));
+                TimelineChanged?.Invoke(this, EventArgs.Empty);
             }
         }
     }

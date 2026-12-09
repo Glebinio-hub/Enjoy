@@ -21,6 +21,20 @@
                 Value="{DynamicResource SecondaryTextBrush}" />
         </Style>
 
+        <Style Selector="Border.current-time-line">
+            <Setter Property="Background"
+                Value="{DynamicResource AccentBrush}" />
+        </Style>
+
+        <Style Selector="TextBlock.current-time-label">
+            <Setter Property="Foreground"
+                Value="{DynamicResource OnAccentBrush}" />
+            <Setter Property="Background"
+                Value="{DynamicResource AccentBrush}" />
+            <Setter Property="Padding" Value="5,2" />
+            <Setter Property="TextAlignment" Value="Center" />
+        </Style>
+
         <!-- DATE STRIP -->
 
         <Style Selector="ListBox.date-strip">
@@ -182,8 +196,8 @@
 
                         <ContentPresenter
                             Content="{TemplateBinding Content}"
-                            HorizontalContentAlignment="Center"
-                            VerticalContentAlignment="Center" />
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center" />
 
                     </Border>
                 </ControlTemplate>
@@ -213,7 +227,7 @@
             <Setter Property="TextAlignment" Value="Center" />
         </Style>
 
-        <!-- TIMELINE: NEW -->
+        <!-- TIMELINE -->
 
         <Style Selector="TextBlock.timeline-hour">
             <Setter Property="FontFamily"
@@ -238,6 +252,42 @@
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="10" />
             <Setter Property="Padding" Value="10,5" />
+
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        Padding="{TemplateBinding Padding}">
+
+                        <ContentPresenter
+                            Content="{TemplateBinding Content}"
+                            Foreground="{TemplateBinding Foreground}"
+                            HorizontalContentAlignment="Stretch"
+                            VerticalContentAlignment="Top" />
+
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+
+        <!-- ACTIVE TIMELINE TASK -->
+
+        <Style Selector="Button.timeline-task.active">
+            <Setter Property="Background"
+                Value="{DynamicResource AccentBrush}" />
+            <Setter Property="Foreground"
+                Value="{DynamicResource OnAccentBrush}" />
+            <Setter Property="BorderBrush"
+                Value="{DynamicResource AccentBrush}" />
+            <Setter Property="BorderThickness" Value="2" />
+        </Style>
+
+        <Style Selector="Button.timeline-task.active TextBlock">
+            <Setter Property="Foreground"
+                Value="{DynamicResource OnAccentBrush}" />
         </Style>
 
     </UserControl.Styles>
@@ -276,7 +326,6 @@
                                 Foreground="{DynamicResource SecondaryTextBrush}"
                                 VerticalAlignment="Center" />
 
-
                             <Button Grid.Column="1"
                                 Content="Today"
                                 Click="GoToToday_Click"
@@ -286,7 +335,7 @@
                                 CornerRadius="12"
                                 Padding="12,10" />
 
-                            <Button Grid.Column="1"
+                            <Button Grid.Column="2"
                                 Content="Choose date"
                                 Click="OpenCalendar_Click"
                                 Background="{DynamicResource AccentSubtleBrush}"
@@ -430,7 +479,7 @@
 
                     </Grid>
 
-                    <!-- TIMELINE: NEW -->
+                    <!-- TIMELINE -->
 
                     <Border Background="{DynamicResource CardBackgroundBrush}"
                         BorderBrush="{DynamicResource CardBorderBrush}"
@@ -636,6 +685,7 @@
                                             ToolTip.Tip="Delete task">
 
                                             <Button.Styles>
+
                                                 <Style
                                                     Selector="Button:pointerover /template/ ContentPresenter">
                                                     <Setter Property="Background"
@@ -649,6 +699,7 @@
                                                         Value="Transparent" />
                                                     <Setter Property="BorderThickness" Value="0" />
                                                 </Style>
+
                                             </Button.Styles>
 
                                             <TextBlock Text="×"
@@ -869,10 +920,10 @@
 
                     <TextBlock
                         Text="Are you sure you want to delete this task? This action cannot be undone."
-                        FontSize="14"
+                        FontSize="13"
+                        Foreground="{DynamicResource TextSecondaryBrush}"
                         TextWrapping="Wrap"
-                        TextAlignment="Center"
-                        Foreground="{DynamicResource TextSecondaryBrush}" />
+                        TextAlignment="Center" />
 
                     <Grid ColumnDefinitions="*,*"
                         ColumnSpacing="12"
