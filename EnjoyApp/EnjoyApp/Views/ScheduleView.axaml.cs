@@ -11,6 +11,7 @@ using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Linq;
 using Avalonia.Threading;
+using System.Threading.Tasks;
 
 namespace EnjoyApp.Views
 {
@@ -349,6 +350,12 @@ namespace EnjoyApp.Views
                 button.Classes.Add("timeline-task");
 
 
+                if (task.IsCompleted)
+                {
+                    button.Classes.Add("completed");
+                }
+
+
                 if (isToday &&
                     !task.IsCompleted &&
                     TimeIntervalHelper.IsActiveAt(
@@ -360,6 +367,7 @@ namespace EnjoyApp.Views
                 }
 
 
+
                 button.Click += (_, _) =>
                     EditTaskRequested?.Invoke(this, task);
 
@@ -369,6 +377,9 @@ namespace EnjoyApp.Views
                 TimelineCanvas.Children.Add(button);
 
             }
+
+
+
             if (isToday)
             {
                 double currentY = vm.GetTimeOffset(

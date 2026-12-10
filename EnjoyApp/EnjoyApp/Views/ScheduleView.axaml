@@ -35,6 +35,25 @@
             <Setter Property="TextAlignment" Value="Center" />
         </Style>
 
+        <Style Selector="Button.timeline-task.completed">
+            <Setter Property="Background"
+                Value="{DynamicResource CardBackgroundBrush}" />
+            <Setter Property="BorderBrush"
+                Value="{DynamicResource CardBorderBrush}" />
+            <Setter Property="Foreground"
+                Value="{DynamicResource CompletedTextBrush}" />
+            <Setter Property="Opacity" Value="0.65" />
+        </Style>
+
+        <Style Selector="Button.timeline-task.completed TextBlock">
+            <Setter Property="Foreground"
+                Value="{DynamicResource CompletedTextBrush}" />
+        </Style>
+
+        <Style Selector="Button.timeline-task.completed TextBlock:first-child">
+            <Setter Property="TextDecorations" Value="Strikethrough" />
+        </Style>
+
         <!-- DATE STRIP -->
 
         <Style Selector="ListBox.date-strip">
