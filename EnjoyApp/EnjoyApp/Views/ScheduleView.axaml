@@ -285,7 +285,7 @@
                             Content="{TemplateBinding Content}"
                             Foreground="{TemplateBinding Foreground}"
                             HorizontalContentAlignment="Stretch"
-                            VerticalContentAlignment="Top" />
+                            VerticalContentAlignment="Center" />
 
                     </Border>
                 </ControlTemplate>
@@ -545,7 +545,7 @@
                                 HorizontalScrollBarVisibility="Disabled">
 
                                 <Canvas x:Name="TimelineCanvas"
-                                    Height="1440"
+                                    Height="2880"
                                     MinWidth="230"
                                     HorizontalAlignment="Stretch"
                                     Background="Transparent"

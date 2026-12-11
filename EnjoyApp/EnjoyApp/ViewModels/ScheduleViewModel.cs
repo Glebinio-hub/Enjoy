@@ -156,7 +156,7 @@ namespace EnjoyApp.ViewModels
         public double GetTimeOffset(TimeOnly time)
         {
             TimeSpan duration = time.ToTimeSpan();
-            return duration.TotalMinutes;
+            return duration.TotalMinutes * 2;
         }
         public DateTimeOffset? SelectedDate
         {

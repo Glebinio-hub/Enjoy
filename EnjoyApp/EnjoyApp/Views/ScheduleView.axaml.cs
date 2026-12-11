@@ -12,6 +12,7 @@ using System.ComponentModel;
 using System.Linq;
 using Avalonia.Threading;
 using System.Threading.Tasks;
+using System.Reflection;
 
 namespace EnjoyApp.Views
 {
@@ -224,7 +225,7 @@ namespace EnjoyApp.Views
 
             Avalonia.Threading.Dispatcher.UIThread.Post(() =>
             {
-                scrollViewer.Offset = new Avalonia.Vector(0, 480);
+                scrollViewer.Offset = new Avalonia.Vector(0, 960);
             }, Avalonia.Threading.DispatcherPriority.Loaded);
         }
 
@@ -272,7 +273,7 @@ namespace EnjoyApp.Views
 
             for (int hour = 0; hour < 24; hour++)
             {
-                double y = hour * 60;
+                double y = hour * 120;
 
                 var label = new TextBlock
                 {
@@ -316,32 +317,46 @@ namespace EnjoyApp.Views
                     continue;
                 }
 
-                var content = new StackPanel { Spacing = 3 };
-
-                content.Children.Add(new TextBlock
+                var content = new Grid
                 {
+                    ColumnDefinitions = new ColumnDefinitions("*, Auto"),
+                    ColumnSpacing = 8
+                };
+
+                var title = new TextBlock
+                {
+                    VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
                     Text = task.Name,
                     FontSize = 14,
                     FontWeight = FontWeight.SemiBold,
                     TextTrimming = TextTrimming.CharacterEllipsis
-                });
+                };
 
-                content.Children.Add(new TextBlock
+                Grid.SetColumn(title, 0);
+
+                content.Children.Add(title);
+
+                var time = new TextBlock
                 {
+                    VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
                     Text = task.TimeRangeText,
                     FontSize = 11
-                });
+                };
 
+                Grid.SetColumn(time, 1);
+
+                content.Children.Add(time);
 
                 var button = new Button
                 {
                     Content = content,
                     Width = width - 58,
-                    Height = Math.Max(38, duration - 4),
+                    Height = Math.Max(23, duration * 2 - 4),
+                    Padding = new Avalonia.Thickness(8, 1),
                     HorizontalContentAlignment =
                         Avalonia.Layout.HorizontalAlignment.Stretch,
                     VerticalContentAlignment =
-                        Avalonia.Layout.VerticalAlignment.Top,
+                        Avalonia.Layout.VerticalAlignment.Center,
                     ClipToBounds = true
                 };
 
@@ -399,6 +414,7 @@ namespace EnjoyApp.Views
                 Canvas.SetTop(currentTimeLine, currentY);
 
                 TimelineCanvas.Children.Add(currentTimeLine);
+
 
                 var timeLabel = new TextBlock
                 {
