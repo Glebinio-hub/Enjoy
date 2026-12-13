@@ -545,7 +545,6 @@
                                 HorizontalScrollBarVisibility="Disabled">
 
                                 <Canvas x:Name="TimelineCanvas"
-                                    Height="2880"
                                     MinWidth="230"
                                     HorizontalAlignment="Stretch"
                                     Background="Transparent"

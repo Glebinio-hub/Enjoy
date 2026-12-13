@@ -13,6 +13,7 @@ namespace EnjoyApp.ViewModels
 {
     public class ScheduleViewModel : INotifyPropertyChanged
     {
+        public const double PixelsPerMinute = 2;
         public event PropertyChangedEventHandler? PropertyChanged;
         public event EventHandler? TimelineChanged;
         public DateOnly NewTaskDate { get; private set; }
@@ -156,7 +157,7 @@ namespace EnjoyApp.ViewModels
         public double GetTimeOffset(TimeOnly time)
         {
             TimeSpan duration = time.ToTimeSpan();
-            return duration.TotalMinutes * 2;
+            return duration.TotalMinutes * PixelsPerMinute;
         }
         public DateTimeOffset? SelectedDate
         {

@@ -273,7 +273,7 @@ namespace EnjoyApp.Views
 
             for (int hour = 0; hour < 24; hour++)
             {
-                double y = hour * 120;
+                double y = hour * 60 * ScheduleViewModel.PixelsPerMinute;
 
                 var label = new TextBlock
                 {
@@ -351,7 +351,7 @@ namespace EnjoyApp.Views
                 {
                     Content = content,
                     Width = width - 58,
-                    Height = Math.Max(23, duration * 2 - 4),
+                    Height = Math.Max(23, duration * ScheduleViewModel.PixelsPerMinute - 4),
                     Padding = new Avalonia.Thickness(8, 1),
                     HorizontalContentAlignment =
                         Avalonia.Layout.HorizontalAlignment.Stretch,
