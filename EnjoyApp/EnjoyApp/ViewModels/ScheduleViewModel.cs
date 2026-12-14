@@ -159,6 +159,14 @@ namespace EnjoyApp.ViewModels
             TimeSpan duration = time.ToTimeSpan();
             return duration.TotalMinutes * PixelsPerMinute;
         }
+
+        public TimeOnly GetTimeFromOffset(double offset)
+        {
+            double minutes = offset / PixelsPerMinute;
+            TimeSpan duration = TimeSpan.FromMinutes(minutes);
+            return TimeOnly.FromTimeSpan(duration);
+        }
+
         public DateTimeOffset? SelectedDate
         {
             get => _selectedDate;
