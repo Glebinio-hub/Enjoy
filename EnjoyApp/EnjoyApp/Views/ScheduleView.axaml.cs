@@ -1,7 +1,7 @@
-
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
+using Avalonia.Threading;
 using EnjoyApp.Controls;
 using EnjoyApp.Models;
 using EnjoyApp.Services;
@@ -10,9 +10,6 @@ using System;
 using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Linq;
-using Avalonia.Threading;
-using System.Threading.Tasks;
-using System.Reflection;
 
 namespace EnjoyApp.Views
 {
@@ -20,6 +17,7 @@ namespace EnjoyApp.Views
     {
         public event EventHandler<DateOnly>? AddTaskRequested;
         public event EventHandler<TaskItem>? EditTaskRequested;
+
         private TaskItem? _taskPendingDeletion;
 
         private readonly DispatcherTimer _timelineTimer = new()
@@ -38,7 +36,6 @@ namespace EnjoyApp.Views
             vm.PropertyChanged += OnViewModelPropertyChanged;
             vm.TimelineChanged += (_, _) => RenderTimeline();
 
-
             _timelineTimer.Tick += (_, _) =>
             {
                 if (IsVisible &&
@@ -51,7 +48,6 @@ namespace EnjoyApp.Views
 
             Loaded += (_, _) => _timelineTimer.Start();
             Unloaded += (_, _) => _timelineTimer.Stop();
-
         }
 
         public ScheduleView()
@@ -73,9 +69,9 @@ namespace EnjoyApp.Views
             if (e.PropertyName ==
                 nameof(ScheduleViewModel.SelectedDateItem))
             {
-                Avalonia.Threading.Dispatcher.UIThread.Post(
+                Dispatcher.UIThread.Post(
                     ScrollToSelectedDate,
-                    Avalonia.Threading.DispatcherPriority.Loaded);
+                    DispatcherPriority.Loaded);
             }
         }
 
@@ -87,7 +83,6 @@ namespace EnjoyApp.Views
                 DateStrip.ScrollIntoView(vm.SelectedDateItem);
             }
         }
-
 
         private void OpenCalendar_Click(
             object? sender, RoutedEventArgs e)
@@ -144,9 +139,10 @@ namespace EnjoyApp.Views
                 vm.SelectCalendarDate(day.Date.Value);
             }
         }
-        private void AddTask_Click(object? sender, RoutedEventArgs e)
-        {
 
+        private void AddTask_Click(
+            object? sender, RoutedEventArgs e)
+        {
             if (DataContext is not ScheduleViewModel vm)
                 return;
 
@@ -156,7 +152,8 @@ namespace EnjoyApp.Views
             AddTaskRequested?.Invoke(this, selectedDate);
         }
 
-        private void EditTask_Click(object? sender, RoutedEventArgs e)
+        private void EditTask_Click(
+            object? sender, RoutedEventArgs e)
         {
             if (sender is Button button &&
                 button.DataContext is TaskItem selectedTask)
@@ -165,7 +162,8 @@ namespace EnjoyApp.Views
             }
         }
 
-        private void DeleteTask_Click(object? sender, RoutedEventArgs e)
+        private void DeleteTask_Click(
+            object? sender, RoutedEventArgs e)
         {
             if (sender is not Button button ||
                 button.DataContext is not TaskItem task)
@@ -175,14 +173,15 @@ namespace EnjoyApp.Views
             DeleteConfirmationOverlay.IsVisible = true;
         }
 
-
-        private void CancelDelete_Click(object? sender, RoutedEventArgs e)
+        private void CancelDelete_Click(
+            object? sender, RoutedEventArgs e)
         {
             _taskPendingDeletion = null;
             DeleteConfirmationOverlay.IsVisible = false;
         }
 
-        private void ConfirmDelete_Click(object? sender, RoutedEventArgs e)
+        private void ConfirmDelete_Click(
+            object? sender, RoutedEventArgs e)
         {
             if (_taskPendingDeletion is not null &&
                 DataContext is ScheduleViewModel vm)
@@ -194,7 +193,8 @@ namespace EnjoyApp.Views
             DeleteConfirmationOverlay.IsVisible = false;
         }
 
-        private void TaskCompleted_Click(object? sender, RoutedEventArgs e)
+        private void TaskCompleted_Click(
+            object? sender, RoutedEventArgs e)
         {
             if (sender is not EnjoyCheckBox checkBox ||
                 checkBox.DataContext is not TaskItem task ||
@@ -207,39 +207,42 @@ namespace EnjoyApp.Views
         private void TimelineCanvas_Loaded(
             object? sender, RoutedEventArgs e)
         {
+            TimelineCanvas.Height =
+                24 * 60 * ScheduleViewModel.PixelsPerMinute;
+
             if (DataContext is ScheduleViewModel vm)
             {
-                vm.TasksForSelectedDate.CollectionChanged -= TimelineTasksChanged;
-                vm.TasksForSelectedDate.CollectionChanged += TimelineTasksChanged;
+                vm.TasksForSelectedDate.CollectionChanged -=
+                    TimelineTasksChanged;
+
+                vm.TasksForSelectedDate.CollectionChanged +=
+                    TimelineTasksChanged;
             }
 
             RenderTimeline();
         }
 
-        private void TimelineScrollViewer_Loaded(object? sender, RoutedEventArgs e)
+        private void TimelineScrollViewer_Loaded(
+            object? sender, RoutedEventArgs e)
         {
             if (sender is not ScrollViewer scrollViewer)
-            {
                 return;
-            }
 
-            Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+            Dispatcher.UIThread.Post(() =>
             {
-                scrollViewer.Offset = new Avalonia.Vector(0, 960);
-            }, Avalonia.Threading.DispatcherPriority.Loaded);
+                scrollViewer.Offset = new Avalonia.Vector(
+                    0, 8 * 60 * ScheduleViewModel.PixelsPerMinute);
+            }, DispatcherPriority.Loaded);
         }
 
-        private void GoToToday_Click(object? sender, RoutedEventArgs e)
+        private void GoToToday_Click(
+            object? sender, RoutedEventArgs e)
         {
             if (DataContext is not ScheduleViewModel vm)
-            {
                 return;
-            }
 
             vm.SelectCalendarDate(DateTime.Today);
-
         }
-
 
         private void TimelineCanvas_SizeChanged(
             object? sender, SizeChangedEventArgs e)
@@ -259,21 +262,19 @@ namespace EnjoyApp.Views
             if (DataContext is not ScheduleViewModel vm)
                 return;
 
-
             DateTime now = DateTime.Now;
 
             bool isToday =
                 vm.SelectedDate?.Date == now.Date;
 
-
             TimelineCanvas.Children.Clear();
 
             double width = Math.Max(230, TimelineCanvas.Bounds.Width);
 
-
             for (int hour = 0; hour < 24; hour++)
             {
-                double y = hour * 60 * ScheduleViewModel.PixelsPerMinute;
+                double y =
+                    hour * 60 * ScheduleViewModel.PixelsPerMinute;
 
                 var label = new TextBlock
                 {
@@ -284,6 +285,7 @@ namespace EnjoyApp.Views
 
                 Canvas.SetLeft(label, 0);
                 Canvas.SetTop(label, y);
+
                 TimelineCanvas.Children.Add(label);
 
                 var line = new Border
@@ -296,104 +298,139 @@ namespace EnjoyApp.Views
 
                 Canvas.SetLeft(line, 54);
                 Canvas.SetTop(line, y + 8);
+
                 TimelineCanvas.Children.Add(line);
             }
 
-            // Карточки задач с заданным временем
+            var groups = vm.GetTimelineGroups();
 
-            foreach (var task in vm.TasksForSelectedDate.Where(t => t.HasTime))
+            foreach (var group in groups)
             {
-                if (task.StartTime is not TimeOnly start ||
-                    task.EndTime is not TimeOnly end)
+                var columns = vm.GetTimelineColumns(group);
+
+                if (columns.Count == 0)
                     continue;
 
-                double top = vm.GetTimeOffset(start);
+                double availableWidth = width - 58;
 
-                double duration =
-                    (end.ToTimeSpan() - start.ToTimeSpan()).TotalMinutes;
+                double columnGap = columns.Count > 1
+                    ? Math.Min(4, availableWidth / (2 * columns.Count))
+                    : 0;
 
-                if (duration <= 0)
+                double columnWidth =
+                    (availableWidth - columnGap * (columns.Count - 1))
+                    / columns.Count;
+
+                for (int i = 0; i < columns.Count; i++)
                 {
-                    continue;
+                    foreach (var task in columns[i])
+                    {
+                        if (task.StartTime is not TimeOnly start ||
+                            task.EndTime is not TimeOnly end)
+                            continue;
+
+                        double top = vm.GetTimeOffset(start);
+
+                        double duration =
+                            (end.ToTimeSpan() -
+                             start.ToTimeSpan()).TotalMinutes;
+
+                        if (duration <= 0)
+                            continue;
+
+                        var content = new Grid
+                        {
+                            ColumnDefinitions =
+                                new ColumnDefinitions("*, Auto"),
+
+                            ColumnSpacing = 8
+                        };
+
+                        var title = new TextBlock
+                        {
+                            VerticalAlignment =
+                                Avalonia.Layout.VerticalAlignment.Center,
+
+                            Text = task.Name,
+                            FontSize = 14,
+                            FontWeight = FontWeight.SemiBold,
+                            TextTrimming =
+                                TextTrimming.CharacterEllipsis
+                        };
+
+                        Grid.SetColumn(title, 0);
+
+                        content.Children.Add(title);
+
+                        var time = new TextBlock
+                        {
+                            VerticalAlignment =
+                                Avalonia.Layout.VerticalAlignment.Center,
+
+                            Text = task.TimeRangeText,
+                            FontSize = 11
+                        };
+
+                        Grid.SetColumn(time, 1);
+
+                        content.Children.Add(time);
+
+                        var button = new Button
+                        {
+                            Content = content,
+
+                            Width = columnWidth,
+
+                            Height = Math.Max(
+                                23,
+                                duration *
+                                ScheduleViewModel.PixelsPerMinute - 4),
+
+                            Padding = new Avalonia.Thickness(8, 1),
+
+                            HorizontalContentAlignment =
+                                Avalonia.Layout.HorizontalAlignment.Stretch,
+
+                            VerticalContentAlignment =
+                                Avalonia.Layout.VerticalAlignment.Center,
+
+                            ClipToBounds = true
+                        };
+
+                        ToolTip.SetTip(
+                            button,
+                            $"{task.Name}\n{task.TimeRangeText}");
+
+                        button.Classes.Add("timeline-task");
+
+                        if (task.IsCompleted)
+                        {
+                            button.Classes.Add("completed");
+                        }
+
+                        if (isToday &&
+                            !task.IsCompleted &&
+                            TimeIntervalHelper.IsActiveAt(
+                                start.ToTimeSpan(),
+                                end.ToTimeSpan(),
+                                now.TimeOfDay))
+                        {
+                            button.Classes.Add("active");
+                        }
+
+                        button.Click += (_, _) =>
+                            EditTaskRequested?.Invoke(this, task);
+
+                        double left =
+                            54 + i * (columnWidth + columnGap);
+
+                        Canvas.SetLeft(button, left);
+                        Canvas.SetTop(button, top + 8);
+
+                        TimelineCanvas.Children.Add(button);
+                    }
                 }
-
-                var content = new Grid
-                {
-                    ColumnDefinitions = new ColumnDefinitions("*, Auto"),
-                    ColumnSpacing = 8
-                };
-
-                var title = new TextBlock
-                {
-                    VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
-                    Text = task.Name,
-                    FontSize = 14,
-                    FontWeight = FontWeight.SemiBold,
-                    TextTrimming = TextTrimming.CharacterEllipsis
-                };
-
-                Grid.SetColumn(title, 0);
-
-                content.Children.Add(title);
-
-                var time = new TextBlock
-                {
-                    VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
-                    Text = task.TimeRangeText,
-                    FontSize = 11
-                };
-
-                Grid.SetColumn(time, 1);
-
-                content.Children.Add(time);
-
-                var button = new Button
-                {
-                    Content = content,
-                    Width = width - 58,
-                    Height = Math.Max(23, duration * ScheduleViewModel.PixelsPerMinute - 4),
-                    Padding = new Avalonia.Thickness(8, 1),
-                    HorizontalContentAlignment =
-                        Avalonia.Layout.HorizontalAlignment.Stretch,
-                    VerticalContentAlignment =
-                        Avalonia.Layout.VerticalAlignment.Center,
-                    ClipToBounds = true
-                };
-
-                ToolTip.SetTip(button, $"{task.Name}\n{task.TimeRangeText}");
-
-                button.Classes.Add("timeline-task");
-
-
-                if (task.IsCompleted)
-                {
-                    button.Classes.Add("completed");
-                }
-
-
-                if (isToday &&
-                    !task.IsCompleted &&
-                    TimeIntervalHelper.IsActiveAt(
-                        start.ToTimeSpan(),
-                        end.ToTimeSpan(),
-                        now.TimeOfDay))
-                {
-                    button.Classes.Add("active");
-                }
-
-
-
-                button.Click += (_, _) =>
-                    EditTaskRequested?.Invoke(this, task);
-
-                Canvas.SetLeft(button, 54);
-                Canvas.SetTop(button, top + 8);
-
-                TimelineCanvas.Children.Add(button);
-
             }
-
-
 
             if (isToday)
             {
@@ -404,7 +441,10 @@ namespace EnjoyApp.Views
                 {
                     Width = width - 4,
                     Height = 2,
-                    CornerRadius = new Avalonia.CornerRadius(1),
+
+                    CornerRadius =
+                        new Avalonia.CornerRadius(1),
+
                     IsHitTestVisible = false
                 };
 
@@ -414,7 +454,6 @@ namespace EnjoyApp.Views
                 Canvas.SetTop(currentTimeLine, currentY);
 
                 TimelineCanvas.Children.Add(currentTimeLine);
-
 
                 var timeLabel = new TextBlock
                 {
@@ -431,10 +470,6 @@ namespace EnjoyApp.Views
 
                 TimelineCanvas.Children.Add(timeLabel);
             }
-
         }
-
-
-
     }
 }

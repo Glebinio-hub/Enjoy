@@ -1,12 +1,16 @@
 ﻿
+using Avalonia.Controls.Platform;
 using EnjoyApp.Models;
 using EnjoyApp.Services;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Globalization;
 using System.Linq;
+using System.Reflection.PortableExecutable;
 using System.Threading.Tasks;
 
 namespace EnjoyApp.ViewModels
@@ -359,6 +363,70 @@ namespace EnjoyApp.ViewModels
             UpdateTasksForSelectedDate();
         }
 
+        public bool TasksOverlap(TaskItem first, TaskItem second)
+        {
+            return (first.StartTime < second.EndTime && first.EndTime > second.StartTime) && (first.Date == second.Date);
+        }
+
+        public List<List<TaskItem>> GetTimelineColumns(
+     List<TaskItem> tasks)
+        {
+            List<List<TaskItem>> ListOfColumns = new();
+            var sortedTask = tasks
+    .OrderBy(x => x.StartTime)
+    .ToList();
+
+            foreach (TaskItem taskItem in sortedTask)
+            {
+                bool isPlaced = false;
+                foreach (var col in ListOfColumns)
+                {
+                    if (!col.Any(x => TasksOverlap(x, taskItem)))
+                    {
+                        col.Add(taskItem);
+                        isPlaced = true;
+                    }
+                    if (isPlaced)
+                    {
+                        break;
+                    }
+                }
+                if (!isPlaced)
+                {
+                    List<TaskItem> column = new();
+                    column.Add(taskItem);
+                    ListOfColumns.Add(column);
+                }
+            }
+            return ListOfColumns;
+
+        }
+
+        public List<List<TaskItem>> GetTimelineGroups()
+        {
+            var groups = new List<List<TaskItem>>();
+
+            var sortedTasks = TasksForSelectedDate
+                .Where(x => x.StartTime.HasValue &&
+                            x.EndTime.HasValue &&
+                            x.StartTime < x.EndTime)
+                .OrderBy(x => x.StartTime)
+                .ToList();
+
+            foreach (var task in sortedTasks)
+            {
+                if (groups.Count == 0 ||
+                    !groups.Last().Any(x => TasksOverlap(x, task)))
+                {
+                    groups.Add(new List<TaskItem>());
+                }
+
+                groups.Last().Add(task);
+            }
+
+            return groups;
+        }
+
         public void OpenCreateTask()
         {
             NewTaskName = string.Empty;
@@ -405,8 +473,8 @@ namespace EnjoyApp.ViewModels
             taskService.SetCompleted(task, isCompleted);
         }
         private void OnTaskPropertyChanged(
-    object? sender,
-    PropertyChangedEventArgs e)
+        object? sender,
+        PropertyChangedEventArgs e)
         {
             if (e.PropertyName == nameof(TaskItem.IsCompleted))
             {
