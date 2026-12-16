@@ -346,13 +346,31 @@ namespace EnjoyApp.Views
                             ColumnSpacing = 8
                         };
 
+                        int size;
+
+                        if (duration < 15)
+                        {
+                            size = 12;
+                        }
+                        else if (duration < 30)
+                        {
+                            size = 14;
+                        }
+                        else if (duration < 60)
+                        {
+                            size = 16;
+                        }
+                        else
+                        {
+                            size = 18;
+                        }
                         var title = new TextBlock
                         {
                             VerticalAlignment =
                                 Avalonia.Layout.VerticalAlignment.Center,
 
                             Text = task.Name,
-                            FontSize = 14,
+                            FontSize = size,
                             FontWeight = FontWeight.SemiBold,
                             TextTrimming =
                                 TextTrimming.CharacterEllipsis
