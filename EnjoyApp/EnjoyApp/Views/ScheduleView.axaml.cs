@@ -364,11 +364,15 @@ namespace EnjoyApp.Views
                         {
                             size = 18;
                         }
+
+                        int maxLines = duration < 30 ? 1 : 2;
+
                         var title = new TextBlock
                         {
                             VerticalAlignment =
                                 Avalonia.Layout.VerticalAlignment.Center,
-
+                            TextWrapping = TextWrapping.Wrap,
+                            MaxLines = maxLines,
                             Text = task.Name,
                             FontSize = size,
                             FontWeight = FontWeight.SemiBold,
