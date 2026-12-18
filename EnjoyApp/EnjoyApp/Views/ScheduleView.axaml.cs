@@ -384,11 +384,16 @@ namespace EnjoyApp.Views
 
                         content.Children.Add(title);
 
+                        bool isVisible = true;
+                        if (columnWidth < 120)
+                        {
+                            isVisible = false;
+                        }
                         var time = new TextBlock
                         {
                             VerticalAlignment =
                                 Avalonia.Layout.VerticalAlignment.Center,
-
+                            IsVisible = isVisible,
                             Text = task.TimeRangeText,
                             FontSize = 11
                         };
