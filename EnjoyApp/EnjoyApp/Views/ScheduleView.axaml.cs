@@ -338,12 +338,17 @@ namespace EnjoyApp.Views
                         if (duration <= 0)
                             continue;
 
+                        int columnSpacing = 0;
+                        if (columnWidth >= 120)
+                        {
+                            columnSpacing = 8;
+                        }
                         var content = new Grid
                         {
                             ColumnDefinitions =
                                 new ColumnDefinitions("*, Auto"),
 
-                            ColumnSpacing = 8
+                            ColumnSpacing = columnSpacing
                         };
 
                         int size;
