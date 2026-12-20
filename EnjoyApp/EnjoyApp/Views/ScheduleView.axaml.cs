@@ -406,6 +406,11 @@ namespace EnjoyApp.Views
                         Grid.SetColumn(time, 1);
 
                         content.Children.Add(time);
+                        int padding = 8;
+                        if (columnWidth < 120)
+                        {
+                            padding = 4;
+                        }
 
                         var button = new Button
                         {
@@ -418,7 +423,7 @@ namespace EnjoyApp.Views
                                 duration *
                                 ScheduleViewModel.PixelsPerMinute - 4),
 
-                            Padding = new Avalonia.Thickness(8, 1),
+                            Padding = new Avalonia.Thickness(padding, 1),
 
                             HorizontalContentAlignment =
                                 Avalonia.Layout.HorizontalAlignment.Stretch,
