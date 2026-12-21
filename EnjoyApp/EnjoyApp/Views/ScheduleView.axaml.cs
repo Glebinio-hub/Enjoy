@@ -370,6 +370,8 @@ namespace EnjoyApp.Views
                             size = 18;
                         }
 
+                        size = columnWidth < 120 ? Math.Min(size, 14) : size;
+
                         int maxLines = duration < 30 ? 1 : 2;
 
                         var title = new TextBlock
