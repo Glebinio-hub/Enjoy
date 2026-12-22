@@ -320,7 +320,7 @@ namespace EnjoyApp.Views
                 double columnWidth =
                     (availableWidth - columnGap * (columns.Count - 1))
                     / columns.Count;
-
+                bool isNarrow = columnWidth < 120;
                 for (int i = 0; i < columns.Count; i++)
                 {
                     foreach (var task in columns[i])
@@ -339,7 +339,7 @@ namespace EnjoyApp.Views
                             continue;
 
                         int columnSpacing = 0;
-                        if (columnWidth >= 120)
+                        if (!isNarrow)
                         {
                             columnSpacing = 8;
                         }
@@ -370,7 +370,7 @@ namespace EnjoyApp.Views
                             size = 18;
                         }
 
-                        size = columnWidth < 120 ? Math.Min(size, 14) : size;
+                        size = isNarrow ? Math.Min(size, 14) : size;
 
                         int maxLines = duration < 30 ? 1 : 2;
 
@@ -392,7 +392,7 @@ namespace EnjoyApp.Views
                         content.Children.Add(title);
 
                         bool isVisible = true;
-                        if (columnWidth < 120)
+                        if (isNarrow)
                         {
                             isVisible = false;
                         }
@@ -409,7 +409,7 @@ namespace EnjoyApp.Views
 
                         content.Children.Add(time);
                         int padding = 8;
-                        if (columnWidth < 120)
+                        if (isNarrow)
                         {
                             padding = 4;
                         }
