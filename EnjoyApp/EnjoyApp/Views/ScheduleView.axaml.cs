@@ -223,15 +223,21 @@ namespace EnjoyApp.Views
         }
 
         private void TimelineScrollViewer_Loaded(
-            object? sender, RoutedEventArgs e)
+    object? sender, RoutedEventArgs e)
         {
             if (sender is not ScrollViewer scrollViewer)
                 return;
 
             Dispatcher.UIThread.Post(() =>
             {
-                scrollViewer.Offset = new Avalonia.Vector(
-                    0, 8 * 60 * ScheduleViewModel.PixelsPerMinute);
+                double currentMinutes = DateTime.Now.TimeOfDay.TotalMinutes;
+
+                double targetMinutes = Math.Max(0, currentMinutes - 30);
+
+                double offset = targetMinutes * ScheduleViewModel.PixelsPerMinute;
+
+                scrollViewer.Offset = new Avalonia.Vector(0, offset);
+
             }, DispatcherPriority.Loaded);
         }
 
