@@ -523,18 +523,31 @@
 
                                 </StackPanel>
 
-                                <Border Grid.Column="1"
+                                <Button Grid.Column="1"
+                                    Click="ScrollToNow_Click"
                                     Background="{DynamicResource AccentSubtleBrush}"
+                                    Foreground="{DynamicResource AccentBrush}"
+                                    BorderThickness="0"
                                     CornerRadius="10"
-                                    Padding="10,6"
+                                    Padding="12,8"
                                     VerticalAlignment="Center">
 
-                                    <TextBlock Text="24 hours"
-                                        FontSize="11"
-                                        FontWeight="Medium"
-                                        Foreground="{DynamicResource AccentBrush}" />
+                                    <StackPanel Orientation="Horizontal"
+                                        Spacing="6">
 
-                                </Border>
+                                        <PathIcon Width="14"
+                                            Height="14"
+                                            Foreground="{DynamicResource AccentBrush}"
+                                            Data="M12,2 A10,10 0 1 0 12,22 A10,10 0 1 0 12,2 M12,6 L12,12 L16,14" />
+
+                                        <TextBlock Text="Now"
+                                            FontSize="12"
+                                            FontWeight="Medium"
+                                            VerticalAlignment="Center" />
+
+                                    </StackPanel>
+
+                                </Button>
 
                             </Grid>
 

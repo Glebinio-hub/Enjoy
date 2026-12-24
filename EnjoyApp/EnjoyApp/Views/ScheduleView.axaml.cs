@@ -63,15 +63,29 @@ namespace EnjoyApp.Views
         }
 
         private void OnViewModelPropertyChanged(
-            object? sender,
-            PropertyChangedEventArgs e)
+    object? sender,
+    PropertyChangedEventArgs e)
         {
             if (e.PropertyName ==
                 nameof(ScheduleViewModel.SelectedDateItem))
             {
-                Dispatcher.UIThread.Post(
-                    ScrollToSelectedDate,
-                    DispatcherPriority.Loaded);
+                Dispatcher.UIThread.Post(() =>
+                {
+                    ScrollToSelectedDate();
+
+                    if (DataContext is not ScheduleViewModel vm)
+                        return;
+
+                    if (vm.SelectedDate?.Date == DateTime.Today)
+                    {
+                        ScrollToCurrentTime(TimeLineScrollViewer);
+                    }
+                    else
+                    {
+                        ScrollToFirstTask(TimeLineScrollViewer);
+                    }
+
+                }, DispatcherPriority.Loaded);
             }
         }
 
@@ -225,21 +239,43 @@ namespace EnjoyApp.Views
         private void TimelineScrollViewer_Loaded(
     object? sender, RoutedEventArgs e)
         {
+            if (DataContext is not ScheduleViewModel vm)
+            {
+                return;
+            }
+            bool isToday = vm.SelectedDate?.Date == DateTime.Today;
+
             if (sender is not ScrollViewer scrollViewer)
                 return;
 
             Dispatcher.UIThread.Post(() =>
             {
-                double currentMinutes = DateTime.Now.TimeOfDay.TotalMinutes;
+                if (isToday)
+                {
+                    ScrollToCurrentTime(scrollViewer);
+                }
 
-                double targetMinutes = Math.Max(0, currentMinutes - 30);
+                else
+                {
+                    ScrollToFirstTask(scrollViewer);
+                }
 
-                double offset = targetMinutes * ScheduleViewModel.PixelsPerMinute;
-
-                scrollViewer.Offset = new Avalonia.Vector(0, offset);
 
             }, DispatcherPriority.Loaded);
         }
+
+        private void ScrollToCurrentTime(ScrollViewer scrollViewer)
+        {
+            double currentMinutes = DateTime.Now.TimeOfDay.TotalMinutes;
+
+            double targetMinutes = Math.Max(0, currentMinutes - 30);
+
+            double offset = targetMinutes * ScheduleViewModel.PixelsPerMinute;
+
+            scrollViewer.Offset = new Avalonia.Vector(0, offset);
+        }
+
+
 
         private void GoToToday_Click(
             object? sender, RoutedEventArgs e)
@@ -377,7 +413,7 @@ namespace EnjoyApp.Views
                         }
 
                         size = isNarrow ? Math.Min(size, 14) : size;
-
+                        TextAlignment textAlignment = isNarrow ? TextAlignment.Center : TextAlignment.Left;
                         int maxLines = duration < 30 ? 1 : 2;
 
                         var title = new TextBlock
@@ -387,6 +423,7 @@ namespace EnjoyApp.Views
                             TextWrapping = TextWrapping.Wrap,
                             MaxLines = maxLines,
                             Text = task.Name,
+                            TextAlignment = textAlignment,
                             FontSize = size,
                             FontWeight = FontWeight.SemiBold,
                             TextTrimming =
@@ -515,6 +552,38 @@ namespace EnjoyApp.Views
 
                 TimelineCanvas.Children.Add(timeLabel);
             }
+        }
+        private void ScrollToNow_Click(
+    object? sender, RoutedEventArgs e)
+        {
+            if (DataContext is ScheduleViewModel vm)
+            {
+                vm.SelectCalendarDate(DateTime.Today);
+                ScrollToCurrentTime(TimeLineScrollViewer);
+            }
+        }
+        private void ScrollToFirstTask(ScrollViewer scrollViewer)
+        {
+            if (DataContext is not ScheduleViewModel vm)
+                return;
+
+            var firstTask = vm.TasksForSelectedDate
+                .Where(task => task.StartTime.HasValue)
+                .OrderBy(task => task.StartTime)
+                .FirstOrDefault();
+
+            double targetMinutes = 8 * 60;
+
+            if (firstTask?.StartTime is TimeOnly start)
+            {
+                targetMinutes = Math.Max(
+                    0, start.ToTimeSpan().TotalMinutes - 30);
+            }
+
+            double offset =
+                targetMinutes * ScheduleViewModel.PixelsPerMinute;
+
+            scrollViewer.Offset = new Avalonia.Vector(0, offset);
         }
     }
 }
