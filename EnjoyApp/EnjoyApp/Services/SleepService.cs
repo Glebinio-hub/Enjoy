@@ -1,0 +1,23 @@
+using EnjoyApp.Models;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.IO;
+using System.Text.Json;
+
+namespace EnjoyApp.Services
+{
+    public class SleepService
+    {
+        private SleepStorage storage;
+        public ObservableCollection<SleepItem> SleepItems { get; }
+
+        public SleepService(SleepStorage _storage)
+        {
+            storage = _storage;
+            SleepItems = new ObservableCollection<SleepItem>(storage.Load());
+        }
+
+
+    }
+}
