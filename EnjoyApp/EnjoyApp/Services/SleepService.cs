@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
+using System.Linq;
 using System.Text.Json;
 
 namespace EnjoyApp.Services
@@ -18,6 +19,9 @@ namespace EnjoyApp.Services
             SleepItems = new ObservableCollection<SleepItem>(storage.Load());
         }
 
-
+        private void Save()
+        {
+            storage.Save(SleepItems.ToList());
+        }
     }
 }
