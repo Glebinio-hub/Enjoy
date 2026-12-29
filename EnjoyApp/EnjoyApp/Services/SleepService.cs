@@ -23,5 +23,14 @@ namespace EnjoyApp.Services
         {
             storage.Save(SleepItems.ToList());
         }
+
+        public void DeleteSleepItem(SleepItem item)
+        {
+            bool remove = SleepItems.Remove(item);
+            if (remove)
+            {
+                Save();
+            }
+        }
     }
 }
