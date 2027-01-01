@@ -34,9 +34,16 @@ namespace EnjoyApp.Services
             }
         }
 
+
+        private bool HasOverlap(SleepItem item)
+        {
+            return SleepItems.Any(x =>
+                x.SleepStart < item.SleepEnd &&
+                x.SleepEnd > item.SleepStart);
+        }
         public bool AddSleepItem(SleepItem item)
         {
-            if (item.SleepEnd <= item.SleepStart)
+            if (item.SleepEnd <= item.SleepStart || HasOverlap(item))
             {
                 return false;
             }
@@ -44,5 +51,9 @@ namespace EnjoyApp.Services
             Save();
             return true;
         }
+
+
+
+
     }
 }
