@@ -1,3 +1,4 @@
+using Avalonia.Controls;
 using EnjoyApp.Models;
 using System;
 using System.Collections.Generic;
@@ -50,6 +51,27 @@ namespace EnjoyApp.Services
             SleepItems.Add(item);
             Save();
             return true;
+        }
+
+        public bool EditSleepItem(
+    Guid id, DateTime newStart, DateTime newEnd)
+        {
+            if (newEnd <= newStart || SleepItems.Any(x =>
+                x.Id != id &&
+                x.SleepStart < newEnd &&
+                x.SleepEnd > newStart))
+            {
+                return false;
+            }
+            SleepItem? item = SleepItems.FirstOrDefault(x => x.Id == id);
+            if (item is null)
+                return false;
+
+            item.SleepStart = newStart;
+            item.SleepEnd = newEnd;
+            Save();
+            return true;
+
         }
 
 
