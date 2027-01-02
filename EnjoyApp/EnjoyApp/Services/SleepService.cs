@@ -12,7 +12,7 @@ namespace EnjoyApp.Services
 {
     public class SleepService
     {
-        private SleepStorage storage;
+        private readonly SleepStorage storage;
         public ObservableCollection<SleepItem> SleepItems { get; }
 
         public SleepService(SleepStorage _storage)
@@ -36,15 +36,21 @@ namespace EnjoyApp.Services
         }
 
 
-        private bool HasOverlap(SleepItem item)
+        private bool HasOverlap(
+    DateTime start,
+    DateTime end,
+    Guid? excludeId = null)
         {
             return SleepItems.Any(x =>
-                x.SleepStart < item.SleepEnd &&
-                x.SleepEnd > item.SleepStart);
+        x.Id != excludeId &&
+        x.SleepStart < end &&
+        x.SleepEnd > start);
+
         }
+
         public bool AddSleepItem(SleepItem item)
         {
-            if (item.SleepEnd <= item.SleepStart || HasOverlap(item))
+            if (item.SleepEnd <= item.SleepStart || HasOverlap(item.SleepStart, item.SleepEnd))
             {
                 return false;
             }
@@ -56,10 +62,7 @@ namespace EnjoyApp.Services
         public bool EditSleepItem(
     Guid id, DateTime newStart, DateTime newEnd)
         {
-            if (newEnd <= newStart || SleepItems.Any(x =>
-                x.Id != id &&
-                x.SleepStart < newEnd &&
-                x.SleepEnd > newStart))
+            if (newEnd <= newStart || HasOverlap(newStart, newEnd, id))
             {
                 return false;
             }
